@@ -71,9 +71,9 @@
             max-width: 450px;
             display: flex;
             flex-direction: column;
-            gap: 25px; /* کمی فاصله رو بیشتر کردیم */
+            gap: 25px;
             padding-top: 20px;
-            margin-bottom: 40px;
+            margin-bottom: 45px;
         }
         .card {
             background-color: #131b2e;
@@ -85,12 +85,11 @@
             transition: transform 0.3s ease, box-shadow 0.3s ease, background-color 0.3s ease, border-color 0.3s ease;
             cursor: pointer;
         }
-        /* --- این بخش جدید افکت هاور کارت‌هاست --- */
-        .card:hover {
-            transform: translateY(-5px); /* کارت میاد بالا */
-            background-color: #172138; /* رنگ پس‌زمینه کارت روشن‌تر میشه */
-            border-color: #a855f7; /* رنگ حاشیه کارت بنفش میشه */
-            box-shadow: 0 10px 30px -5px rgba(168, 85, 247, 0.3); /* سایه نوری بنفش زیر کارت */
+        .card:hover, .card:active {
+            transform: translateY(-5px);
+            background-color: #172138;
+            border-color: #a855f7;
+            box-shadow: 0 10px 30px -5px rgba(168, 85, 247, 0.3);
         }
         .icon-box {
             width: 48px;
@@ -103,8 +102,8 @@
             margin-bottom: 16px;
             transition: background-color 0.3s ease;
         }
-        .card:hover .icon-box {
-            background: rgba(168, 85, 247, 0.2); /* آیکون باکس هم روشن‌تر میشه */
+        .card:hover .icon-box, .card:active .icon-box {
+            background: rgba(168, 85, 247, 0.22);
         }
         .icon-box svg {
             width: 26px;
@@ -123,6 +122,49 @@
             line-height: 1.5;
             margin: 0;
         }
+        .stack-section {
+            width: 100%;
+            max-width: 450px;
+            background-color: #111827;
+            border: 1px solid #1f2937;
+            border-radius: 16px;
+            padding: 22px;
+            box-sizing: border-box;
+            margin-bottom: 35px;
+            text-align: left;
+        }
+        .stack-section h3 {
+            margin: 0 0 14px 0;
+            font-size: 1.05rem;
+            color: #e9d5ff;
+        }
+        .tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+        .tag {
+            background-color: rgba(168, 85, 247, 0.12);
+            color: #d8b4fe;
+            border: 1px solid rgba(168, 85, 247, 0.3);
+            padding: 6px 12px;
+            border-radius: 999px;
+            font-size: 0.85rem;
+            font-weight: 500;
+        }
+        footer {
+            width: 100%;
+            max-width: 450px;
+            text-align: center;
+            padding: 16px 0 30px 0;
+            border-top: 1px solid #1e293b;
+            color: #6b7280;
+            font-size: 0.85rem;
+        }
+        footer a {
+            color: #a855f7;
+            text-decoration: none;
+        }
     </style>
 </head>
 <body>
@@ -136,7 +178,6 @@
     </div>
 
     <div id="explore" class="cards-container">
-        <!-- Game & Engine Dev Card -->
         <div class="card">
             <div class="icon-box">
                 <svg viewBox="0 0 24 24"><path d="M21 6H3c-1.1 0-2 .9-2 2v8c0 1.1.9 2 2 2h18c1.1 0 2-.9 2-2V8c0-1.1-.9-2-2-2zm-10 7H8v3H6v-3H3v-2h3V8h2v3h3v2zm4.5 2c-.83 0-1.5-.67-1.5-1.5s.67-1.5 1.5-1.5 1.5.67 1.5 1.5-.67 1.5-1.5 1.5zm3-3c-.83 0-1.5-.67-1.5-1.5S19.67 9 20.5 9s1.5.67 1.5 1.5-.67 1.5-1.5 1.5z"/></svg>
@@ -145,7 +186,6 @@
             <p>Designing core gameplay mechanics, optimizing systems, and structuring project architectures.</p>
         </div>
 
-        <!-- 3D Modeling & Assets Card -->
         <div class="card">
             <div class="icon-box">
                 <svg viewBox="0 0 24 24"><path d="M21 16.5c0 .38-.21.71-.53.88l-7.9 4.44c-.16.12-.36.18-.57.18s-.41-.06-.57-.18l-7.9-4.44A1.003 1.003 0 0 1 3 16.5v-9c0-.38.21-.71.53-.88l7.9-4.44c.16-.12.36-.18.57-.18s.41.06.57.18l7.9 4.44c.32.17.53.5.53.88v9zM12 4.15L5 8.09v7.82l7 3.94 7-3.94V8.09l-7-3.94z"/></svg>
@@ -154,7 +194,6 @@
             <p>Specialized hard-surface modeling, tactile texturing, and crafting stunning visual details.</p>
         </div>
 
-        <!-- Backend & Programming Card -->
         <div class="card">
             <div class="icon-box">
                 <svg viewBox="0 0 24 24"><path d="M9.4 16.6L4.8 12l4.6-4.6L8 6l-6 6 6 6 1.4-1.4zm5.2 0l4.6-4.6-4.6-4.6L16 6l6 6-6 6-1.4-1.4z"/></svg>
@@ -163,6 +202,22 @@
             <p>Building robust server logic and web tools to support digital projects.</p>
         </div>
     </div>
+
+    <div class="stack-section">
+        <h3>Core Tools & Focus</h3>
+        <div class="tags">
+            <span class="tag">Hard-Surface 3D</span>
+            <span class="tag">Game Mechanics</span>
+            <span class="tag">PBR Texturing</span>
+            <span class="tag">Python & Web</span>
+            <span class="tag">Level Concepts</span>
+        </div>
+    </div>
+
+    <footer>
+        <div>Obsidian Field &copy; 2026</div>
+        <div style="margin-top: 6px;"><a href="https://hamedav387-del.github.io/obsidian-field/">GitHub Pages</a></div>
+    </footer>
 
 </body>
 </html>
