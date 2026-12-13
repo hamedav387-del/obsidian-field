@@ -129,24 +129,188 @@
             background-color: rgba(168, 85, 247, 0.26);
         }
 
-        /* 3D Generator Section */
-        .generator-section {
+        .cards-container {
             width: 100%;
             max-width: 450px;
+            display: flex;
+            flex-direction: column;
+            gap: 22px;
+            padding-top: 10px;
+            margin-bottom: 45px;
+        }
+        .card {
             background-color: #131b2e;
-            border: 1px solid #283548;
+            border: 1px solid #1e293b;
+            border-radius: 16px;
+            padding: 24px;
+            box-sizing: border-box;
+            text-align: left;
+            transition: transform 0.3s ease, box-shadow 0.3s ease, background-color 0.3s ease, border-color 0.3s ease;
+            cursor: pointer;
+            position: relative;
+        }
+        .card:hover, .card:active {
+            transform: translateY(-5px);
+            background-color: #172138;
+            border-color: #a855f7;
+            box-shadow: 0 10px 30px -5px rgba(168, 85, 247, 0.3);
+        }
+        .card-featured {
+            border: 1px solid rgba(168, 85, 247, 0.55);
+            background: linear-gradient(145deg, #161f36 0%, #1d1536 100%);
+        }
+        .card-top-row {
+            display: flex;
+            align-items: flex-start;
+            justify-content: space-between;
+            margin-bottom: 16px;
+        }
+        .icon-box {
+            width: 48px;
+            height: 48px;
+            background: rgba(168, 85, 247, 0.12);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: background-color 0.3s ease;
+        }
+        .card:hover .icon-box, .card:active .icon-box {
+            background: rgba(168, 85, 247, 0.25);
+        }
+        .icon-box svg {
+            width: 26px;
+            height: 26px;
+            fill: #a855f7;
+        }
+        .launch-pill {
+            font-size: 0.78rem;
+            font-weight: 700;
+            color: #e9d5ff;
+            background: rgba(168, 85, 247, 0.22);
+            border: 1px solid rgba(168, 85, 247, 0.45);
+            padding: 5px 11px;
+            border-radius: 999px;
+        }
+        .card h2 {
+            font-size: 1.25rem;
+            font-weight: 700;
+            margin: 0 0 10px 0;
+            color: #ffffff;
+        }
+        .card p {
+            color: #9ca3af;
+            font-size: 0.95rem;
+            line-height: 1.5;
+            margin: 0;
+        }
+        .stack-section {
+            width: 100%;
+            max-width: 450px;
+            background-color: #111827;
+            border: 1px solid #1f2937;
             border-radius: 16px;
             padding: 22px;
             box-sizing: border-box;
             margin-bottom: 35px;
             text-align: left;
-            box-shadow: 0 10px 30px -10px rgba(168, 85, 247, 0.25);
+        }
+        .stack-section h3 {
+            margin: 0 0 14px 0;
+            font-size: 1.05rem;
+            color: #e9d5ff;
+        }
+        .tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+        .tag {
+            background-color: rgba(168, 85, 247, 0.12);
+            color: #d8b4fe;
+            border: 1px solid rgba(168, 85, 247, 0.3);
+            padding: 6px 12px;
+            border-radius: 999px;
+            font-size: 0.85rem;
+            font-weight: 500;
+        }
+        footer {
+            width: 100%;
+            max-width: 450px;
+            text-align: center;
+            padding: 16px 0 30px 0;
+            border-top: 1px solid #1e293b;
+            color: #6b7280;
+            font-size: 0.85rem;
+        }
+        footer a {
+            color: #a855f7;
+            text-decoration: none;
+        }
+
+        /* Full-Page 3D Studio View */
+        .studio-page {
+            position: fixed;
+            inset: 0;
+            background-color: #0b0f19;
+            z-index: 900;
+            display: none;
+            flex-direction: column;
+            align-items: center;
+            padding: 16px 20px 24px 20px;
+            box-sizing: border-box;
+            overflow-y: auto;
+        }
+        .studio-page.open {
+            display: flex;
+        }
+        .studio-nav {
+            width: 100%;
+            max-width: 540px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 16px;
+            padding-bottom: 12px;
+            border-bottom: 1px solid #1e293b;
+        }
+        .back-btn {
+            background-color: #131b2e;
+            color: #e9d5ff;
+            border: 1px solid #283548;
+            padding: 8px 14px;
+            border-radius: 10px;
+            font-size: 0.88rem;
+            font-weight: 600;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+        .back-btn:hover {
+            border-color: #a855f7;
+        }
+        .studio-title {
+            font-size: 1.05rem;
+            font-weight: 700;
+            color: #a855f7;
+        }
+        .studio-container {
+            width: 100%;
+            max-width: 540px;
+            background-color: #131b2e;
+            border: 1px solid #283548;
+            border-radius: 16px;
+            padding: 20px;
+            box-sizing: border-box;
+            text-align: left;
+            box-shadow: 0 12px 35px rgba(0, 0, 0, 0.45);
         }
         .generator-header {
             display: flex;
             align-items: center;
             justify-content: space-between;
-            margin-bottom: 10px;
+            margin-bottom: 8px;
         }
         .generator-header h2 {
             margin: 0;
@@ -211,8 +375,8 @@
             color: #c4b5fd;
             border: 1px solid #283548;
             border-radius: 8px;
-            padding: 5px 10px;
-            font-size: 0.78rem;
+            padding: 6px 11px;
+            font-size: 0.8rem;
             cursor: pointer;
         }
         .preset-chip:hover {
@@ -220,7 +384,7 @@
         }
         .viewer-wrap {
             width: 100%;
-            height: 270px;
+            height: 330px;
             background: radial-gradient(circle at center, #1b2540 0%, #090d16 100%);
             border: 1px solid #1e293b;
             border-radius: 12px;
@@ -230,7 +394,7 @@
         }
         .viewer-hint {
             position: absolute;
-            bottom: 8px;
+            bottom: 10px;
             left: 10px;
             font-size: 0.75rem;
             color: #9ca3af;
@@ -243,11 +407,12 @@
             display: flex;
             align-items: center;
             justify-content: space-between;
-            margin-top: 12px;
+            margin-top: 14px;
             gap: 10px;
         }
         .model-status {
-            font-size: 0.82rem;
+            font-size: 0.85rem;
+            font-weight: 600;
             color: #d8b4fe;
         }
         .download-obj-btn {
@@ -255,114 +420,14 @@
             color: #052e16;
             border: none;
             border-radius: 10px;
-            padding: 9px 14px;
-            font-size: 0.85rem;
+            padding: 10px 16px;
+            font-size: 0.88rem;
             font-weight: 700;
             cursor: pointer;
             transition: background-color 0.2s ease;
         }
         .download-obj-btn:hover {
             background-color: #34d399;
-        }
-
-        .cards-container {
-            width: 100%;
-            max-width: 450px;
-            display: flex;
-            flex-direction: column;
-            gap: 25px;
-            padding-top: 10px;
-            margin-bottom: 45px;
-        }
-        .card {
-            background-color: #131b2e;
-            border: 1px solid #1e293b;
-            border-radius: 16px;
-            padding: 24px;
-            box-sizing: border-box;
-            text-align: left;
-            transition: transform 0.3s ease, box-shadow 0.3s ease, background-color 0.3s ease, border-color 0.3s ease;
-            cursor: pointer;
-        }
-        .card:hover, .card:active {
-            transform: translateY(-5px);
-            background-color: #172138;
-            border-color: #a855f7;
-            box-shadow: 0 10px 30px -5px rgba(168, 85, 247, 0.3);
-        }
-        .icon-box {
-            width: 48px;
-            height: 48px;
-            background: rgba(168, 85, 247, 0.1);
-            border-radius: 12px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            margin-bottom: 16px;
-            transition: background-color 0.3s ease;
-        }
-        .card:hover .icon-box, .card:active .icon-box {
-            background: rgba(168, 85, 247, 0.22);
-        }
-        .icon-box svg {
-            width: 26px;
-            height: 26px;
-            fill: #a855f7;
-        }
-        .card h2 {
-            font-size: 1.25rem;
-            font-weight: 700;
-            margin: 0 0 10px 0;
-            color: #ffffff;
-        }
-        .card p {
-            color: #9ca3af;
-            font-size: 0.95rem;
-            line-height: 1.5;
-            margin: 0;
-        }
-        .stack-section {
-            width: 100%;
-            max-width: 450px;
-            background-color: #111827;
-            border: 1px solid #1f2937;
-            border-radius: 16px;
-            padding: 22px;
-            box-sizing: border-box;
-            margin-bottom: 35px;
-            text-align: left;
-        }
-        .stack-section h3 {
-            margin: 0 0 14px 0;
-            font-size: 1.05rem;
-            color: #e9d5ff;
-        }
-        .tags {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 10px;
-        }
-        .tag {
-            background-color: rgba(168, 85, 247, 0.12);
-            color: #d8b4fe;
-            border: 1px solid rgba(168, 85, 247, 0.3);
-            padding: 6px 12px;
-            border-radius: 999px;
-            font-size: 0.85rem;
-            font-weight: 500;
-        }
-        footer {
-            width: 100%;
-            max-width: 450px;
-            text-align: center;
-            padding: 16px 0 30px 0;
-            border-top: 1px solid #1e293b;
-            color: #6b7280;
-            font-size: 0.85rem;
-        }
-        footer a {
-            color: #a855f7;
-            text-decoration: none;
         }
 
         /* Auth Modal */
@@ -512,63 +577,49 @@
         <h1>Welcome to<br>Obsidian Field<br>Game Dev</h1>
         <p>A leading platform for video game development, advanced 3D modeling, and crafting immersive digital experiences.</p>
         <div class="hero-actions">
-            <a href="#generator" class="btn">3D Object Builder</a>
+            <button type="button" class="btn" onclick="openStudioPage()">Open 3D Studio</button>
             <a href="#explore" class="btn btn-outline">Start Exploring</a>
         </div>
     </div>
 
-    <!-- Free Text-to-3D Procedural Builder -->
-    <div id="generator" class="generator-section">
-        <div class="generator-header">
-            <h2>3D Object Generator</h2>
-            <span class="badge-free">OBJ Export</span>
-        </div>
-        <p class="generator-desc">Type a keyword (e.g. <strong>purple stadium</strong>, <strong>tall tower</strong>, <strong>sci-fi crate</strong>, <strong>pillar</strong>, <strong>gate</strong>) to build a 3D mesh and export it for Unreal Engine, Unity, Godot, or Blender.</p>
-
-        <div class="prompt-row">
-            <input type="text" id="modelPrompt" value="purple stadium" placeholder="e.g. purple stadium, tall tower, crate...">
-            <button type="button" class="gen-btn" onclick="buildFromPrompt()">Generate</button>
-        </div>
-
-        <div class="presets-row">
-            <button type="button" class="preset-chip" onclick="usePreset('purple stadium')">Stadium</button>
-            <button type="button" class="preset-chip" onclick="usePreset('tall sci-fi tower')">Tower</button>
-            <button type="button" class="preset-chip" onclick="usePreset('purple crate')">Crate</button>
-            <button type="button" class="preset-chip" onclick="usePreset('stone pillar')">Pillar</button>
-            <button type="button" class="preset-chip" onclick="usePreset('obsidian gate')">Gate</button>
-            <button type="button" class="preset-chip" onclick="usePreset('purple crystal')">Crystal</button>
-        </div>
-
-        <div class="viewer-wrap" id="viewerWrap">
-            <div class="viewer-hint">Drag to rotate 360°</div>
-        </div>
-
-        <div class="viewer-actions">
-            <span class="model-status" id="modelStatus">Model: Stadium</span>
-            <button type="button" class="download-obj-btn" onclick="downloadOBJ()">Download .OBJ</button>
-        </div>
-    </div>
-
     <div id="explore" class="cards-container">
+        <!-- Interactive 3D Builder Card -->
+        <div class="card card-featured" onclick="openStudioPage()">
+            <div class="card-top-row">
+                <div class="icon-box">
+                    <svg viewBox="0 0 24 24"><path d="M12 2L2 7l10 5 10-5-10-5zm0 7.5L5.2 6.5 12 3.5l6.8 3L12 9.5zm-10 3L12 17.5l10-5v2.3l-10 5-10-5v-2.3zm0 4.5L12 22l10-5v2.3l-10 5-10-5V17z"/></svg>
+                </div>
+                <span class="launch-pill">Open Tool &rarr;</span>
+            </div>
+            <h2>3D Object Studio</h2>
+            <p>Tap to open the dedicated 3D builder page. Generate stadiums, towers, crates, and export .OBJ files for Blender, Unreal, Unity &amp; Godot.</p>
+        </div>
+
         <div class="card">
-            <div class="icon-box">
-                <svg viewBox="0 0 24 24"><path d="M21 6H3c-1.1 0-2 .9-2 2v8c0 1.1.9 2 2 2h18c1.1 0 2-.9 2-2V8c0-1.1-.9-2-2-2zm-10 7H8v3H6v-3H3v-2h3V8h2v3h3v2zm4.5 2c-.83 0-1.5-.67-1.5-1.5s.67-1.5 1.5-1.5 1.5.67 1.5 1.5-.67 1.5-1.5 1.5zm3-3c-.83 0-1.5-.67-1.5-1.5S19.67 9 20.5 9s1.5.67 1.5 1.5-.67 1.5-1.5 1.5z"/></svg>
+            <div class="card-top-row">
+                <div class="icon-box">
+                    <svg viewBox="0 0 24 24"><path d="M21 6H3c-1.1 0-2 .9-2 2v8c0 1.1.9 2 2 2h18c1.1 0 2-.9 2-2V8c0-1.1-.9-2-2-2zm-10 7H8v3H6v-3H3v-2h3V8h2v3h3v2zm4.5 2c-.83 0-1.5-.67-1.5-1.5s.67-1.5 1.5-1.5 1.5.67 1.5 1.5-.67 1.5-1.5 1.5zm3-3c-.83 0-1.5-.67-1.5-1.5S19.67 9 20.5 9s1.5.67 1.5 1.5-.67 1.5-1.5 1.5z"/></svg>
+                </div>
             </div>
             <h2>Game & Engine Dev</h2>
             <p>Designing core gameplay mechanics, optimizing systems, and structuring project architectures in Unreal Engine, Unity, and Godot.</p>
         </div>
 
         <div class="card">
-            <div class="icon-box">
-                <svg viewBox="0 0 24 24"><path d="M21 16.5c0 .38-.21.71-.53.88l-7.9 4.44c-.16.12-.36.18-.57.18s-.41-.06-.57-.18l-7.9-4.44A1.003 1.003 0 0 1 3 16.5v-9c0-.38.21-.71.53-.88l7.9-4.44c.16-.12.36-.18.57-.18s.41.06.57.18l7.9 4.44c.32.17.53.5.53.88v9zM12 4.15L5 8.09v7.82l7 3.94 7-3.94V8.09l-7-3.94z"/></svg>
+            <div class="card-top-row">
+                <div class="icon-box">
+                    <svg viewBox="0 0 24 24"><path d="M21 16.5c0 .38-.21.71-.53.88l-7.9 4.44c-.16.12-.36.18-.57.18s-.41-.06-.57-.18l-7.9-4.44A1.003 1.003 0 0 1 3 16.5v-9c0-.38.21-.71.53-.88l7.9-4.44c.16-.12.36-.18.57-.18s.41.06.57.18l7.9 4.44c.32.17.53.5.53.88v9zM12 4.15L5 8.09v7.82l7 3.94 7-3.94V8.09l-7-3.94z"/></svg>
+                </div>
             </div>
             <h2>3D Modeling & Assets</h2>
             <p>Specialized hard-surface modeling in Blender, tactile PBR texturing, and crafting stunning visual details.</p>
         </div>
 
         <div class="card">
-            <div class="icon-box">
-                <svg viewBox="0 0 24 24"><path d="M9.4 16.6L4.8 12l4.6-4.6L8 6l-6 6 6 6 1.4-1.4zm5.2 0l4.6-4.6-4.6-4.6L16 6l6 6-6 6-1.4-1.4z"/></svg>
+            <div class="card-top-row">
+                <div class="icon-box">
+                    <svg viewBox="0 0 24 24"><path d="M9.4 16.6L4.8 12l4.6-4.6L8 6l-6 6 6 6 1.4-1.4zm5.2 0l4.6-4.6-4.6-4.6L16 6l6 6-6 6-1.4-1.4z"/></svg>
+                </div>
             </div>
             <h2>Backend & Programming</h2>
             <p>Building robust server logic and web tools to support digital projects.</p>
@@ -592,6 +643,45 @@
         <div>Obsidian Field &copy; 2026</div>
         <div style="margin-top: 6px;"><a href="https://hamedav387-del.github.io/obsidian-field/">GitHub Pages</a></div>
     </footer>
+
+    <!-- Dedicated Full-Page 3D Object Studio -->
+    <div class="studio-page" id="studioPage">
+        <div class="studio-nav">
+            <button type="button" class="back-btn" onclick="closeStudioPage()">&larr; Back to Site</button>
+            <div class="studio-title">Obsidian 3D Studio</div>
+        </div>
+
+        <div class="studio-container">
+            <div class="generator-header">
+                <h2>3D Object Generator</h2>
+                <span class="badge-free">OBJ Export</span>
+            </div>
+            <p class="generator-desc">Type a keyword (e.g. <strong>purple stadium</strong>, <strong>tall tower</strong>, <strong>sci-fi crate</strong>, <strong>pillar</strong>, <strong>gate</strong>) to build a 3D mesh and export it for Unreal Engine, Unity, Godot, or Blender.</p>
+
+            <div class="prompt-row">
+                <input type="text" id="modelPrompt" value="purple stadium" placeholder="e.g. purple stadium, tall tower, crate...">
+                <button type="button" class="gen-btn" onclick="buildFromPrompt()">Generate</button>
+            </div>
+
+            <div class="presets-row">
+                <button type="button" class="preset-chip" onclick="usePreset('purple stadium')">Stadium</button>
+                <button type="button" class="preset-chip" onclick="usePreset('tall sci-fi tower')">Tower</button>
+                <button type="button" class="preset-chip" onclick="usePreset('purple crate')">Crate</button>
+                <button type="button" class="preset-chip" onclick="usePreset('stone pillar')">Pillar</button>
+                <button type="button" class="preset-chip" onclick="usePreset('obsidian gate')">Gate</button>
+                <button type="button" class="preset-chip" onclick="usePreset('purple crystal')">Crystal</button>
+            </div>
+
+            <div class="viewer-wrap" id="viewerWrap">
+                <div class="viewer-hint">Drag to rotate 360°</div>
+            </div>
+
+            <div class="viewer-actions">
+                <span class="model-status" id="modelStatus">Model: STADIUM</span>
+                <button type="button" class="download-obj-btn" onclick="downloadOBJ()">Download .OBJ</button>
+            </div>
+        </div>
+    </div>
 
     <!-- Auth Modal -->
     <div class="modal-backdrop" id="authModal" onclick="handleBackdropClick(event)">
@@ -745,22 +835,49 @@
         }
         renderAuthBar();
 
-        /* ---------------- 3D OBJECT GENERATOR ---------------- */
+        /* ---------------- STUDIO PAGE & 3D GENERATOR ---------------- */
         let scene, camera, renderer, currentGroup;
         let isDragging = false, prevX = 0, prevY = 0;
         let currentModelName = 'stadium';
+        let is3DInitialized = false;
+
+        function openStudioPage() {
+            document.getElementById('studioPage').classList.add('open');
+            document.body.style.overflow = 'hidden';
+            if (!is3DInitialized) {
+                init3D();
+                is3DInitialized = true;
+            } else {
+                resize3DViewer();
+            }
+        }
+
+        function closeStudioPage() {
+            document.getElementById('studioPage').classList.remove('open');
+            document.body.style.overflow = '';
+        }
+
+        function resize3DViewer() {
+            const wrap = document.getElementById('viewerWrap');
+            if (!renderer || !camera || !wrap || wrap.clientWidth === 0) return;
+            camera.aspect = wrap.clientWidth / wrap.clientHeight;
+            camera.updateProjectionMatrix();
+            renderer.setSize(wrap.clientWidth, wrap.clientHeight);
+        }
 
         function init3D() {
             const wrap = document.getElementById('viewerWrap');
             if (!window.THREE || !wrap) return;
 
             scene = new THREE.Scene();
-            camera = new THREE.PerspectiveCamera(45, wrap.clientWidth / wrap.clientHeight, 0.1, 100);
+            const w = wrap.clientWidth || 320;
+            const h = wrap.clientHeight || 330;
+            camera = new THREE.PerspectiveCamera(45, w / h, 0.1, 100);
             camera.position.set(0, 3.2, 6.2);
             camera.lookAt(0, 0.4, 0);
 
             renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
-            renderer.setSize(wrap.clientWidth, wrap.clientHeight);
+            renderer.setSize(w, h);
             renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
             wrap.appendChild(renderer.domElement);
 
@@ -782,7 +899,6 @@
             currentGroup = new THREE.Group();
             scene.add(currentGroup);
 
-            // Pointer drag rotation
             wrap.addEventListener('pointerdown', (e) => {
                 isDragging = true;
                 prevX = e.clientX;
@@ -799,12 +915,7 @@
                 prevY = e.clientY;
             });
 
-            window.addEventListener('resize', () => {
-                if (!renderer || !camera) return;
-                camera.aspect = wrap.clientWidth / wrap.clientHeight;
-                camera.updateProjectionMatrix();
-                renderer.setSize(wrap.clientWidth, wrap.clientHeight);
-            });
+            window.addEventListener('resize', resize3DViewer);
 
             buildFromPrompt();
             animate3D();
@@ -812,7 +923,7 @@
 
         function animate3D() {
             requestAnimationFrame(animate3D);
-            if (currentGroup && !isDragging) {
+            if (currentGroup && !isDragging && document.getElementById('studioPage').classList.contains('open')) {
                 currentGroup.rotation.y += 0.006;
             }
             if (renderer && scene && camera) {
@@ -950,8 +1061,6 @@
             document.body.removeChild(link);
             URL.revokeObjectURL(url);
         }
-
-        window.addEventListener('DOMContentLoaded', init3D);
     </script>
 
 </body>
