@@ -257,7 +257,7 @@
             display: none;
             flex-direction: column;
             align-items: center;
-            padding: 16px 20px 24px 20px;
+            padding: 14px 16px 24px 16px;
             box-sizing: border-box;
             overflow-y: auto;
         }
@@ -266,12 +266,12 @@
         }
         .studio-nav {
             width: 100%;
-            max-width: 540px;
+            max-width: 560px;
             display: flex;
             align-items: center;
             justify-content: space-between;
-            margin-bottom: 16px;
-            padding-bottom: 12px;
+            margin-bottom: 14px;
+            padding-bottom: 10px;
             border-bottom: 1px solid #1e293b;
         }
         .back-btn {
@@ -280,7 +280,7 @@
             border: 1px solid #283548;
             padding: 8px 14px;
             border-radius: 10px;
-            font-size: 0.88rem;
+            font-size: 0.86rem;
             font-weight: 600;
             cursor: pointer;
             display: flex;
@@ -297,11 +297,11 @@
         }
         .studio-container {
             width: 100%;
-            max-width: 540px;
+            max-width: 560px;
             background-color: #131b2e;
             border: 1px solid #283548;
             border-radius: 16px;
-            padding: 20px;
+            padding: 18px;
             box-sizing: border-box;
             text-align: left;
             box-shadow: 0 12px 35px rgba(0, 0, 0, 0.45);
@@ -310,15 +310,15 @@
             display: flex;
             align-items: center;
             justify-content: space-between;
-            margin-bottom: 8px;
+            margin-bottom: 6px;
         }
         .generator-header h2 {
             margin: 0;
-            font-size: 1.2rem;
+            font-size: 1.15rem;
             color: #ffffff;
         }
         .badge-free {
-            font-size: 0.75rem;
+            font-size: 0.72rem;
             font-weight: 700;
             color: #d8b4fe;
             background: rgba(168, 85, 247, 0.16);
@@ -328,25 +328,46 @@
         }
         .generator-desc {
             color: #9ca3af;
-            font-size: 0.86rem;
-            line-height: 1.5;
-            margin: 0 0 12px 0;
+            font-size: 0.82rem;
+            line-height: 1.45;
+            margin: 0 0 10px 0;
+        }
+        .preset-chips {
+            display: flex;
+            gap: 6px;
+            overflow-x: auto;
+            padding-bottom: 8px;
+            margin-bottom: 8px;
+        }
+        .preset-chip {
+            background-color: #0b0f19;
+            color: #d8b4fe;
+            border: 1px solid #283548;
+            border-radius: 999px;
+            padding: 5px 11px;
+            font-size: 0.76rem;
+            white-space: nowrap;
+            cursor: pointer;
+        }
+        .preset-chip:hover {
+            border-color: #a855f7;
+            background-color: rgba(168, 85, 247, 0.15);
         }
         .prompt-row {
             display: flex;
             flex-direction: column;
             gap: 8px;
-            margin-bottom: 12px;
+            margin-bottom: 10px;
         }
         .prompt-row input {
             width: 100%;
             box-sizing: border-box;
-            padding: 12px 13px;
+            padding: 11px 13px;
             border-radius: 10px;
             border: 1px solid #283548;
             background-color: #0b0f19;
             color: #ffffff;
-            font-size: 0.94rem;
+            font-size: 0.92rem;
             outline: none;
         }
         .prompt-row input:focus {
@@ -357,7 +378,7 @@
             gap: 8px;
         }
         .ai-gen-btn {
-            flex: 1.3;
+            flex: 1.4;
             background: linear-gradient(135deg, #a855f7 0%, #6366f1 100%);
             color: #ffffff;
             border: none;
@@ -367,11 +388,7 @@
             font-size: 0.88rem;
             cursor: pointer;
         }
-        .ai-gen-btn:disabled {
-            opacity: 0.55;
-            cursor: not-allowed;
-        }
-        .fast-gen-btn {
+        .mutate-btn {
             flex: 1;
             background-color: #1e293b;
             color: #e9d5ff;
@@ -382,7 +399,10 @@
             font-size: 0.86rem;
             cursor: pointer;
         }
-        .format-row {
+        .mutate-btn:hover {
+            border-color: #a855f7;
+        }
+        .controls-bar {
             display: flex;
             flex-wrap: wrap;
             align-items: center;
@@ -391,8 +411,8 @@
             background-color: #0b0f19;
             border: 1px solid #1e293b;
             border-radius: 10px;
-            padding: 9px 12px;
-            margin-bottom: 12px;
+            padding: 8px 12px;
+            margin-bottom: 10px;
             font-size: 0.8rem;
             color: #cbd5e1;
         }
@@ -405,9 +425,22 @@
             font-size: 0.8rem;
             outline: none;
         }
+        .toggle-btn {
+            background-color: #131b2e;
+            color: #d8b4fe;
+            border: 1px solid #283548;
+            border-radius: 8px;
+            padding: 5px 10px;
+            font-size: 0.78rem;
+            cursor: pointer;
+        }
+        .toggle-btn.active {
+            border-color: #a855f7;
+            background-color: rgba(168, 85, 247, 0.2);
+        }
         .viewer-wrap {
             width: 100%;
-            height: 310px;
+            height: 320px;
             background: radial-gradient(circle at center, #1b2540 0%, #090d16 100%);
             border: 1px solid #1e293b;
             border-radius: 12px;
@@ -415,23 +448,11 @@
             position: relative;
             touch-action: none;
         }
-        .ai-result-img {
-            position: absolute;
-            inset: 0;
-            width: 100%;
-            height: 100%;
-            object-fit: cover;
-            display: none;
-            z-index: 5;
-        }
-        .ai-result-img.visible {
-            display: block;
-        }
         .viewer-hint {
             position: absolute;
             bottom: 10px;
             left: 10px;
-            font-size: 0.75rem;
+            font-size: 0.74rem;
             color: #9ca3af;
             background: rgba(11, 15, 25, 0.78);
             padding: 4px 8px;
@@ -448,40 +469,20 @@
             flex-wrap: wrap;
         }
         .model-status {
-            font-size: 0.82rem;
+            font-size: 0.8rem;
             font-weight: 600;
             color: #d8b4fe;
-        }
-        .download-group {
-            display: flex;
-            gap: 8px;
-            flex-wrap: wrap;
         }
         .download-3d-btn {
             background-color: #10b981;
             color: #052e16;
             border: none;
             border-radius: 10px;
-            padding: 9px 14px;
+            padding: 10px 16px;
             font-size: 0.85rem;
             font-weight: 700;
             cursor: pointer;
             text-decoration: none;
-            display: inline-block;
-        }
-        .download-img-btn {
-            background-color: #a855f7;
-            color: #ffffff;
-            border: none;
-            border-radius: 10px;
-            padding: 9px 14px;
-            font-size: 0.85rem;
-            font-weight: 700;
-            cursor: pointer;
-            text-decoration: none;
-            display: none;
-        }
-        .download-img-btn.visible {
             display: inline-block;
         }
 
@@ -643,10 +644,10 @@
                 <div class="icon-box">
                     <svg viewBox="0 0 24 24"><path d="M12 2L2 7l10 5 10-5-10-5zm0 7.5L5.2 6.5 12 3.5l6.8 3L12 9.5zm-10 3L12 17.5l10-5v2.3l-10 5-10-5v-2.3zm0 4.5L12 22l10-5v2.3l-10 5-10-5V17z"/></svg>
                 </div>
-                <span class="launch-pill">Open Studio &rarr;</span>
+                <span class="launch-pill">Open Full 3D Studio &rarr;</span>
             </div>
-            <h2>3D & Concept Studio</h2>
-            <p>Type any prompt for free AI renders (PNG/JPG/WEBP), or use Fast 3D with PBR textures and export in .GLB, .GLTF, .OBJ, or .STL.</p>
+            <h2>Obsidian 3D Engine</h2>
+            <p>All-in-one procedural 3D generator with Hair, Eye, Skin, Cloth, Leather, Metal, Obsidian & Crystal PBR textures, 35+ models, and .GLB/.GLTF/.OBJ/.STL export.</p>
         </div>
 
         <div class="card">
@@ -707,50 +708,53 @@
 
         <div class="studio-container">
             <div class="generator-header">
-                <h2>Free Prompt Studio</h2>
-                <span class="badge-free">GLB / GLTF / OBJ / STL</span>
+                <h2>Complete Procedural 3D Builder</h2>
+                <span class="badge-free">All PBR & 35+ Models</span>
             </div>
-            <p class="generator-desc">Type <strong>anything</strong> in English for <strong>Free AI Render</strong> (PNG/JPG/WEBP), or use <strong>Fast 3D</strong> for instant PBR mesh export in <strong>.GLB</strong>, <strong>.GLTF</strong>, <strong>.OBJ</strong>, or <strong>.STL</strong>.</p>
+            <p class="generator-desc">Combine characters, hair, eyes, skin, outfits, armor, capes, glasses, crowns, dragons, weapons, vehicles, or stadiums in any realistic color.</p>
+
+            <div class="preset-chips">
+                <button type="button" class="preset-chip" onclick="applyPreset('blonde hair emerald eye crimson cape sword character')">Hero Character</button>
+                <button type="button" class="preset-chip" onclick="applyPreset('silver hair sapphire eye obsidian armor crown knight')">Obsidian Knight</button>
+                <button type="button" class="preset-chip" onclick="applyPreset('realistic sapphire blue eye')">3D Eye</button>
+                <button type="button" class="preset-chip" onclick="applyPreset('auburn wavy hair')">3D Hair</button>
+                <button type="button" class="preset-chip" onclick="applyPreset('crimson leather gold outfit')">Outfit</button>
+                <button type="button" class="preset-chip" onclick="applyPreset('neon purple obsidian winged dragon')">Dragon</button>
+                <button type="button" class="preset-chip" onclick="applyPreset('purple obsidian futuristic stadium')">Stadium</button>
+                <button type="button" class="preset-chip" onclick="applyPreset('gold neon winged sword')">Winged Sword</button>
+            </div>
 
             <div class="prompt-row">
-                <input type="text" id="modelPrompt" value="futuristic purple obsidian stadium" placeholder="Type anything you want to build...">
+                <input type="text" id="modelPrompt" value="blonde hair emerald eye crimson cape sword character" placeholder="Describe character, hair, eye, outfit, weapon, dragon, stadium...">
                 <div class="gen-buttons-row">
-                    <button type="button" class="ai-gen-btn" id="aiGenBtn" onclick="generateFreeAI()">Free AI Render</button>
-                    <button type="button" class="fast-gen-btn" onclick="buildFromPrompt()">Fast 3D</button>
+                    <button type="button" class="ai-gen-btn" onclick="buildProcedural3D(false)">Build 3D Mesh</button>
+                    <button type="button" class="mutate-btn" onclick="buildProcedural3D(true)">Mutate</button>
                 </div>
             </div>
 
-            <div class="format-row">
+            <div class="controls-bar">
                 <label>
-                    3D Format:
+                    Format:
                     <select id="meshFormatSelect" class="format-select" onchange="update3DButtonLabel()">
-                        <option value="glb">.GLB (Binary 3D)</option>
-                        <option value="gltf">.GLTF (JSON 3D)</option>
+                        <option value="glb">.GLB (Binary)</option>
+                        <option value="gltf">.GLTF (JSON)</option>
                         <option value="obj">.OBJ (Mesh)</option>
-                        <option value="stl">.STL (ASCII 3D)</option>
+                        <option value="stl">.STL (3D Print)</option>
                     </select>
                 </label>
-                <label>
-                    Image Format:
-                    <select id="imgFormatSelect" class="format-select" onchange="updateImageDownloadLink()">
-                        <option value="png">.PNG</option>
-                        <option value="jpg">.JPG</option>
-                        <option value="webp">.WEBP</option>
-                    </select>
-                </label>
+                <div>
+                    <button type="button" class="toggle-btn active" id="spinBtn" onclick="toggleSpin()">Auto-Spin: ON</button>
+                    <button type="button" class="toggle-btn" id="wireBtn" onclick="toggleWireframe()">Wireframe</button>
+                </div>
             </div>
 
             <div class="viewer-wrap" id="viewerWrap">
-                <img id="aiResultImg" class="ai-result-img" alt="Generated Render" crossorigin="anonymous">
                 <div class="viewer-hint" id="viewerHint">Drag to rotate 360°</div>
             </div>
 
             <div class="viewer-actions">
                 <span class="model-status" id="modelStatus">Ready</span>
-                <div class="download-group">
-                    <a id="downloadImgLink" class="download-img-btn" href="#" download="obsidian-render.png">Download .PNG</a>
-                    <button type="button" class="download-3d-btn" id="download3dBtn" onclick="download3DModel()">Download .GLB</button>
-                </div>
+                <button type="button" class="download-3d-btn" id="download3dBtn" onclick="download3DModel()">Download .GLB</button>
             </div>
         </div>
     </div>
@@ -908,12 +912,14 @@
         }
         renderAuthBar();
 
-        /* ---------------- STUDIO PAGE & 3D GENERATOR ---------------- */
+        /* ---------------- STUDIO PAGE & 3D ENGINE ---------------- */
         let scene, camera, renderer, currentGroup;
         let isDragging = false, prevX = 0, prevY = 0;
-        let currentModelName = 'stadium';
+        let currentModelName = 'character';
         let is3DInitialized = false;
-        let latestAiSourceUrl = '';
+        let mutationSeed = 1;
+        let autoSpin = true;
+        let wireframeMode = false;
 
         function openStudioPage() {
             document.getElementById('studioPage').classList.add('open');
@@ -932,30 +938,32 @@
             document.body.style.overflow = '';
         }
 
+        function applyPreset(text) {
+            document.getElementById('modelPrompt').value = text;
+            buildProcedural3D(false);
+        }
+
+        function toggleSpin() {
+            autoSpin = !autoSpin;
+            const btn = document.getElementById('spinBtn');
+            btn.textContent = `Auto-Spin: ${autoSpin ? 'ON' : 'OFF'}`;
+            btn.classList.toggle('active', autoSpin);
+        }
+
+        function toggleWireframe() {
+            wireframeMode = !wireframeMode;
+            document.getElementById('wireBtn').classList.toggle('active', wireframeMode);
+            if (!currentGroup) return;
+            currentGroup.traverse((child) => {
+                if (child.isMesh && child.material) {
+                    child.material.wireframe = wireframeMode;
+                }
+            });
+        }
+
         function update3DButtonLabel() {
             const fmt = document.getElementById('meshFormatSelect').value.toUpperCase();
             document.getElementById('download3dBtn').textContent = `Download .${fmt}`;
-        }
-
-        function updateImageDownloadLink() {
-            const fmt = document.getElementById('imgFormatSelect').value;
-            const dlImg = document.getElementById('downloadImgLink');
-            dlImg.textContent = `Download .${fmt.toUpperCase()}`;
-            dlImg.download = `obsidian-render.${fmt}`;
-            if (!latestAiSourceUrl) return;
-
-            const imgEl = document.getElementById('aiResultImg');
-            try {
-                const canvas = document.createElement('canvas');
-                canvas.width = imgEl.naturalWidth || 768;
-                canvas.height = imgEl.naturalHeight || 512;
-                const ctx = canvas.getContext('2d');
-                ctx.drawImage(imgEl, 0, 0, canvas.width, canvas.height);
-                const mime = fmt === 'jpg' ? 'image/jpeg' : (fmt === 'webp' ? 'image/webp' : 'image/png');
-                dlImg.href = canvas.toDataURL(mime, 0.92);
-            } catch {
-                dlImg.href = latestAiSourceUrl;
-            }
         }
 
         function resize3DViewer() {
@@ -972,20 +980,20 @@
 
             scene = new THREE.Scene();
             const w = wrap.clientWidth || 320;
-            const h = wrap.clientHeight || 310;
+            const h = wrap.clientHeight || 320;
             camera = new THREE.PerspectiveCamera(45, w / h, 0.1, 100);
-            camera.position.set(0, 3.0, 5.8);
-            camera.lookAt(0, 0.7, 0);
+            camera.position.set(0, 3.0, 6.2);
+            camera.lookAt(0, 1.25, 0);
 
             renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
             renderer.setSize(w, h);
             renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
             wrap.appendChild(renderer.domElement);
 
-            const ambient = new THREE.AmbientLight(0xffffff, 0.85);
+            const ambient = new THREE.AmbientLight(0xffffff, 0.9);
             scene.add(ambient);
 
-            const dirLight = new THREE.DirectionalLight(0xffffff, 1.15);
+            const dirLight = new THREE.DirectionalLight(0xffffff, 1.25);
             dirLight.position.set(5, 8, 6);
             scene.add(dirLight);
 
@@ -1011,20 +1019,20 @@
                 const dx = e.clientX - prevX;
                 const dy = e.clientY - prevY;
                 currentGroup.rotation.y += dx * 0.012;
-                currentGroup.rotation.x = Math.max(-0.8, Math.min(0.8, currentGroup.rotation.x + dy * 0.01));
+                currentGroup.rotation.x = Math.max(-0.85, Math.min(0.85, currentGroup.rotation.x + dy * 0.01));
                 prevX = e.clientX;
                 prevY = e.clientY;
             });
 
             window.addEventListener('resize', resize3DViewer);
 
-            buildFromPrompt();
+            buildProcedural3D(false);
             animate3D();
         }
 
         function animate3D() {
             requestAnimationFrame(animate3D);
-            if (currentGroup && !isDragging && document.getElementById('studioPage').classList.contains('open')) {
+            if (currentGroup && autoSpin && !isDragging && document.getElementById('studioPage').classList.contains('open')) {
                 currentGroup.rotation.y += 0.006;
             }
             if (renderer && scene && camera) {
@@ -1039,51 +1047,26 @@
             }
         }
 
-        /* ---------------- FREE ANY-PROMPT AI RENDER ---------------- */
-        function generateFreeAI() {
-            const promptRaw = document.getElementById('modelPrompt').value.trim();
-            const statusEl = document.getElementById('modelStatus');
-            const aiBtn = document.getElementById('aiGenBtn');
-            const imgEl = document.getElementById('aiResultImg');
-            const dlImg = document.getElementById('downloadImgLink');
-            const hintEl = document.getElementById('viewerHint');
-
-            if (!promptRaw) {
-                statusEl.textContent = 'Type anything first!';
-                return;
-            }
-
-            aiBtn.disabled = true;
-            statusEl.textContent = 'Generating AI render...';
-            hintEl.textContent = 'AI Render Preview';
-
-            const fullPrompt = encodeURIComponent(
-                promptRaw + ', high detail 3D game asset render, PBR materials, studio lighting, clean composition'
-            );
-            const seed = Math.floor(Math.random() * 100000);
-            const url = `https://image.pollinations.ai/prompt/${fullPrompt}?width=768&height=512&nologo=true&seed=${seed}`;
-            latestAiSourceUrl = url;
-
-            imgEl.onload = () => {
-                imgEl.classList.add('visible');
-                dlImg.href = url;
-                dlImg.classList.add('visible');
-                updateImageDownloadLink();
-                statusEl.textContent = 'AI Ready: ' + promptRaw;
-                aiBtn.disabled = false;
+        function seededRandom(seed) {
+            let s = seed % 2147483647;
+            if (s <= 0) s += 2147483646;
+            return () => {
+                s = (s * 16807) % 2147483647;
+                return (s - 1) / 2147483646;
             };
-
-            imgEl.onerror = () => {
-                statusEl.textContent = 'Could not load AI render; using Fast 3D.';
-                aiBtn.disabled = false;
-                buildFromPrompt();
-            };
-
-            imgEl.src = url;
         }
 
-        /* ---------------- PROCEDURAL PBR TEXTURES ---------------- */
-        function makeNoiseTexture(baseHex, accentHex, repeatX = 4, repeatY = 4, stripeMode = false) {
+        function hashString(str) {
+            let h = 2166136261;
+            for (let i = 0; i < str.length; i++) {
+                h ^= str.charCodeAt(i);
+                h = Math.imul(h, 16777619);
+            }
+            return Math.abs(h) + 1;
+        }
+
+        /* ---------------- ALL REALISTIC PBR TEXTURE GENERATORS ---------------- */
+        function makeRealisticTexture(baseHex, surfaceType) {
             const canvas = document.createElement('canvas');
             canvas.width = 256;
             canvas.height = 256;
@@ -1092,149 +1075,528 @@
             ctx.fillStyle = baseHex;
             ctx.fillRect(0, 0, 256, 256);
 
-            for (let i = 0; i < 4500; i++) {
-                const x = Math.random() * 256;
-                const y = Math.random() * 256;
-                const size = 1 + Math.random() * 2.5;
-                ctx.fillStyle = accentHex;
-                ctx.globalAlpha = 0.06 + Math.random() * 0.16;
-                ctx.fillRect(x, y, size, size);
-            }
+            if (surfaceType === 'hair') {
+                for (let x = 0; x < 256; x += 2) {
+                    ctx.fillStyle = x % 4 === 0 ? '#000000' : '#ffffff';
+                    ctx.globalAlpha = x % 4 === 0 ? 0.18 : 0.13;
+                    ctx.fillRect(x, 0, 1.4, 256);
+                }
+                const grad = ctx.createLinearGradient(0, 65, 0, 155);
+                grad.addColorStop(0, 'rgba(255,255,255,0)');
+                grad.addColorStop(0.5, 'rgba(255,255,255,0.25)');
+                grad.addColorStop(1, 'rgba(255,255,255,0)');
+                ctx.globalAlpha = 1;
+                ctx.fillStyle = grad;
+                ctx.fillRect(0, 65, 256, 90);
+            } else if (surfaceType === 'eye') {
+                ctx.fillStyle = '#f8fafc';
+                ctx.fillRect(0, 0, 256, 256);
+                const cx = 128, cy = 128;
+                ctx.beginPath();
+                ctx.arc(cx, cy, 90, 0, Math.PI * 2);
+                ctx.fillStyle = baseHex;
+                ctx.fill();
 
-            if (stripeMode) {
-                ctx.globalAlpha = 0.14;
+                for (let a = 0; a < Math.PI * 2; a += 0.07) {
+                    ctx.beginPath();
+                    ctx.moveTo(cx + Math.cos(a) * 30, cy + Math.sin(a) * 30);
+                    ctx.lineTo(cx + Math.cos(a) * 88, cy + Math.sin(a) * 88);
+                    ctx.strokeStyle = a % 0.14 < 0.07 ? 'rgba(255,255,255,0.28)' : 'rgba(0,0,0,0.3)';
+                    ctx.lineWidth = 1.6;
+                    ctx.stroke();
+                }
+
+                ctx.beginPath();
+                ctx.arc(cx, cy, 34, 0, Math.PI * 2);
+                ctx.fillStyle = '#05070d';
+                ctx.fill();
+
+                ctx.beginPath();
+                ctx.arc(cx - 24, cy - 24, 13, 0, Math.PI * 2);
                 ctx.fillStyle = '#ffffff';
-                for (let y = 0; y < 256; y += 16) {
-                    ctx.fillRect(0, y, 256, 2);
+                ctx.fill();
+            } else if (surfaceType === 'fabric' || surfaceType === 'cloth') {
+                for (let y = 0; y < 256; y += 4) {
+                    ctx.fillStyle = '#ffffff';
+                    ctx.globalAlpha = 0.08;
+                    ctx.fillRect(0, y, 256, 1.5);
+                }
+                for (let x = 0; x < 256; x += 4) {
+                    ctx.fillStyle = '#000000';
+                    ctx.globalAlpha = 0.11;
+                    ctx.fillRect(x, 0, 1.5, 256);
+                }
+            } else if (surfaceType === 'leather') {
+                for (let i = 0; i < 3400; i++) {
+                    const x = Math.random() * 256;
+                    const y = Math.random() * 256;
+                    ctx.fillStyle = i % 2 === 0 ? '#000000' : '#ffffff';
+                    ctx.globalAlpha = 0.09;
+                    ctx.beginPath();
+                    ctx.arc(x, y, 1.2 + Math.random() * 1.8, 0, Math.PI * 2);
+                    ctx.fill();
+                }
+            } else if (surfaceType === 'skin') {
+                for (let i = 0; i < 2800; i++) {
+                    const x = Math.random() * 256;
+                    const y = Math.random() * 256;
+                    ctx.fillStyle = i % 3 === 0 ? '#be123c' : '#fde68a';
+                    ctx.globalAlpha = 0.045;
+                    ctx.fillRect(x, y, 1.5, 1.5);
+                }
+            } else if (surfaceType === 'obsidian') {
+                for (let i = 0; i < 1800; i++) {
+                    const x = Math.random() * 256;
+                    const y = Math.random() * 256;
+                    ctx.fillStyle = i % 3 === 0 ? '#a855f7' : '#090d16';
+                    ctx.globalAlpha = 0.12;
+                    ctx.fillRect(x, y, 3, 1.5);
+                }
+            } else if (surfaceType === 'stone') {
+                for (let i = 0; i < 5000; i++) {
+                    const x = Math.random() * 256;
+                    const y = Math.random() * 256;
+                    ctx.fillStyle = i % 2 === 0 ? '#0f172a' : '#94a3b8';
+                    ctx.globalAlpha = 0.12;
+                    ctx.fillRect(x, y, 2.5, 2.5);
+                }
+            } else {
+                const accentHex = surfaceType === 'grass' ? '#dcfce7' : (surfaceType === 'wood' ? '#451a03' : '#cbd5e1');
+                for (let i = 0; i < 4200; i++) {
+                    const x = Math.random() * 256;
+                    const y = Math.random() * 256;
+                    ctx.fillStyle = accentHex;
+                    ctx.globalAlpha = 0.06 + Math.random() * 0.15;
+                    ctx.fillRect(x, y, 2, 2);
                 }
             }
 
             ctx.globalAlpha = 1;
             const tex = new THREE.CanvasTexture(canvas);
-            tex.wrapS = THREE.RepeatWrapping;
-            tex.wrapT = THREE.RepeatWrapping;
-            tex.repeat.set(repeatX, repeatY);
+            if (surfaceType !== 'eye') {
+                tex.wrapS = THREE.RepeatWrapping;
+                tex.wrapT = THREE.RepeatWrapping;
+                const rep = surfaceType === 'fabric' || surfaceType === 'cloth' ? 6 : (surfaceType === 'hair' ? 3 : 4);
+                tex.repeat.set(rep, rep);
+            }
             return tex;
         }
 
-        function createRealisticMaterial(colorHex, isMetal = false, isGrass = false) {
+        function createPBRMaterial(colorHex, surfaceType = 'metal') {
             const hexStr = '#' + colorHex.toString(16).padStart(6, '0');
-            const accentHex = isGrass ? '#dcfce7' : (isMetal ? '#e2e8f0' : '#0f172a');
-            const map = makeNoiseTexture(
-                hexStr,
-                accentHex,
-                isGrass ? 8 : 3,
-                isGrass ? 8 : 3,
-                isMetal
-            );
+            const map = makeRealisticTexture(hexStr, surfaceType);
 
-            return new THREE.MeshStandardMaterial({
+            const presets = {
+                hair:     { roughness: 0.40, metalness: 0.14, bumpScale: 0.036 },
+                eye:      { roughness: 0.05, metalness: 0.08, bumpScale: 0.008 },
+                skin:     { roughness: 0.62, metalness: 0.02, bumpScale: 0.015 },
+                fabric:   { roughness: 0.88, metalness: 0.02, bumpScale: 0.032 },
+                cloth:    { roughness: 0.88, metalness: 0.02, bumpScale: 0.032 },
+                leather:  { roughness: 0.46, metalness: 0.08, bumpScale: 0.030 },
+                obsidian: { roughness: 0.16, metalness: 0.55, bumpScale: 0.025 },
+                stone:    { roughness: 0.86, metalness: 0.05, bumpScale: 0.045 },
+                grass:    { roughness: 0.88, metalness: 0.04, bumpScale: 0.045 },
+                wood:     { roughness: 0.80, metalness: 0.05, bumpScale: 0.035 },
+                crystal:  { roughness: 0.12, metalness: 0.22, bumpScale: 0.020 },
+                neon:     { roughness: 0.24, metalness: 0.40, bumpScale: 0.020 },
+                metal:    { roughness: 0.25, metalness: 0.80, bumpScale: 0.028 }
+            };
+
+            const p = presets[surfaceType] || presets.metal;
+            const isNeon = surfaceType === 'neon';
+
+            const mat = new THREE.MeshStandardMaterial({
                 map: map,
                 bumpMap: map,
-                bumpScale: isGrass ? 0.04 : (isMetal ? 0.025 : 0.03),
-                roughness: isGrass ? 0.88 : (isMetal ? 0.28 : 0.55),
-                metalness: isGrass ? 0.05 : (isMetal ? 0.75 : 0.25)
+                bumpScale: p.bumpScale,
+                roughness: p.roughness,
+                metalness: p.metalness,
+                emissive: isNeon ? colorHex : 0x000000,
+                emissiveIntensity: isNeon ? 0.58 : 0,
+                wireframe: wireframeMode
             });
+            return mat;
         }
 
-        /* ---------------- FREE MULTI-PART PROCEDURAL BUILDER ---------------- */
-        function detectColor(text) {
-            if (text.includes('red')) return 0xef4444;
-            if (text.includes('green')) return 0x10b981;
-            if (text.includes('blue')) return 0x3b82f6;
-            if (text.includes('gold') || text.includes('yellow')) return 0xf59e0b;
-            if (text.includes('white') || text.includes('snow')) return 0xe5e7eb;
-            if (text.includes('dark') || text.includes('black') || text.includes('obsidian')) return 0x334155;
+        /* ---------------- EXPANDED COLOR PALETTE ---------------- */
+        const COLOR_PALETTE = {
+            blonde: 0xeab308, golden: 0xf59e0b, gold: 0xf59e0b,
+            brunette: 0x5c3a21, brown: 0x78350f, chestnut: 0x92400e, chocolate: 0x451a03,
+            auburn: 0x9a3412, ginger: 0xd97706, copper: 0xb45309, orange: 0xf97316,
+            raven: 0x18181b, black: 0x1e293b, obsidian: 0x27272a, charcoal: 0x334155,
+            silver: 0xd1d5db, platinum: 0xf3f4f6, white: 0xf8fafc, gray: 0x6b7280, grey: 0x6b7280,
+            peach: 0xfdba74, fair: 0xfed7aa, pale: 0xffedd5, tan: 0xd97706, bronze: 0xb45309,
+            emerald: 0x10b981, green: 0x16a34a, olive: 0x65a30d, lime: 0x84cc16, mint: 0x34d399,
+            sapphire: 0x2563eb, blue: 0x3b82f6, navy: 0x1e3a8a, cyan: 0x06b6d4, ice: 0x7dd3fc, teal: 0x0d9488,
+            hazel: 0x854d0e, amber: 0xd97706, yellow: 0xfacc15, ivory: 0xfefce8,
+            crimson: 0xdc2626, red: 0xef4444, ruby: 0xe11d48, maroon: 0x7f1d1d, scarlet: 0xb91c1c,
+            violet: 0x7c3aed, purple: 0xa855f7, magenta: 0xd946ef, pink: 0xec4899, lavender: 0xc084fc
+        };
+
+        function findColorNearKeyword(text, keyword, fallbackHex) {
+            const words = text.split(/\s+/);
+            const idx = words.findIndex(w => w.includes(keyword));
+            if (idx > 0) {
+                for (let back = 1; back <= 2; back++) {
+                    const prev = words[idx - back]?.replace(/[^a-z]/g, '');
+                    if (prev && COLOR_PALETTE[prev] !== undefined) {
+                        return COLOR_PALETTE[prev];
+                    }
+                }
+            }
+            return fallbackHex;
+        }
+
+        function detectMainColor(text) {
+            const words = text.split(/\s+/);
+            for (const rawWord of words) {
+                const w = rawWord.replace(/[^a-z]/g, '');
+                if (COLOR_PALETTE[w] !== undefined) return COLOR_PALETTE[w];
+            }
             return 0xa855f7;
         }
 
-        function addPart(geom, mat, x, y, z) {
+        function parsePrompt(rawText) {
+            const t = rawText.toLowerCase();
+            const mainColor = detectMainColor(t);
+
+            const hairColor = findColorNearKeyword(t, 'hair', 0x5c3a21);
+            const eyeColor = findColorNearKeyword(t, 'eye', 0x10b981);
+            const skinColor = findColorNearKeyword(t, 'skin', 0xfdba74);
+            const capeColor = findColorNearKeyword(t, 'cape', 0xdc2626);
+            const clothColor = findColorNearKeyword(t, 'cloth', findColorNearKeyword(t, 'outfit', findColorNearKeyword(t, 'jacket', findColorNearKeyword(t, 'armor', mainColor))));
+
+            let surface = 'metal';
+            if (t.includes('hair')) surface = 'hair';
+            else if (t.includes('eye')) surface = 'eye';
+            else if (t.includes('skin')) surface = 'skin';
+            else if (t.includes('obsidian')) surface = 'obsidian';
+            else if (t.includes('leather')) surface = 'leather';
+            else if (t.includes('cloth') || t.includes('fabric') || t.includes('outfit') || t.includes('shirt') || t.includes('cloak') || t.includes('jacket')) surface = 'fabric';
+            else if (t.includes('stone') || t.includes('rock') || t.includes('castle')) surface = 'stone';
+            else if (t.includes('wood') || t.includes('tree')) surface = 'wood';
+            else if (t.includes('crystal') || t.includes('glass') || t.includes('ice')) surface = 'crystal';
+            else if (t.includes('neon') || t.includes('glow') || t.includes('lava')) surface = 'neon';
+            else if (t.includes('grass')) surface = 'grass';
+
+            const mods = {
+                tall: t.includes('tall') || t.includes('high') || t.includes('long'),
+                wide: t.includes('wide') || t.includes('broad') || t.includes('heavy'),
+                giant: t.includes('giant') || t.includes('huge') || t.includes('big'),
+                winged: t.includes('wing') || t.includes('angel') || t.includes('dragon'),
+                spiky: t.includes('spik') || t.includes('thorn') || t.includes('demon'),
+                ring: t.includes('ring') || t.includes('halo') || t.includes('portal'),
+                floating: t.includes('float') || t.includes('hover'),
+                cape: t.includes('cape') || t.includes('cloak'),
+                crown: t.includes('crown') || t.includes('king') || t.includes('queen'),
+                glasses: t.includes('glass') || t.includes('visor') || t.includes('goggle'),
+                hasSword: t.includes('sword') || t.includes('blade') || t.includes('knight'),
+                hasShield: t.includes('shield') || t.includes('knight'),
+                hasArmor: t.includes('armor') || t.includes('knight')
+            };
+
+            let archetype = 'artifact';
+            if (t.includes('character') || t.includes('knight') || t.includes('wizard') || t.includes('ninja') || t.includes('hero') || t.includes('human') || (t.includes('hair') && t.includes('eye'))) {
+                archetype = 'character';
+            } else if (t.includes('eye')) {
+                archetype = 'eye';
+            } else if (t.includes('hair')) {
+                archetype = 'hair';
+            } else if (t.includes('outfit') || t.includes('jacket') || t.includes('cloth') || t.includes('shirt') || t.includes('armor')) {
+                archetype = 'outfit';
+            } else if (t.includes('dragon')) {
+                archetype = 'dragon';
+            } else {
+                const list = [
+                    'sword', 'katana', 'axe', 'hammer', 'shield', 'staff', 'gun', 'crown',
+                    'helmet', 'robot', 'drone', 'car', 'spaceship', 'tank', 'helicopter', 'rocket', 'boat',
+                    'stadium', 'castle', 'tower', 'bridge', 'gate', 'pillar', 'stairs', 'house', 'pyramid', 'wall', 'platform',
+                    'tree', 'crystal', 'rock', 'chest', 'table', 'chair'
+                ];
+                for (const key of list) {
+                    if (t.includes(key)) { archetype = key; break; }
+                }
+            }
+
+            return { mainColor, hairColor, eyeColor, skinColor, capeColor, clothColor, surface, mods, archetype };
+        }
+
+        function addPart(geom, mat, x, y, z, rx = 0, ry = 0, rz = 0) {
             const mesh = new THREE.Mesh(geom, mat);
             mesh.position.set(x, y, z);
+            mesh.rotation.set(rx, ry, rz);
             currentGroup.add(mesh);
             return mesh;
         }
 
-        function buildFromPrompt() {
+        /* ---------------- COMPLETE PROCEDURAL 3D BUILDER ---------------- */
+        function buildProcedural3D(mutate = false) {
             if (!currentGroup) return;
             clearCurrentMesh();
-            document.getElementById('aiResultImg').classList.remove('visible');
-            document.getElementById('downloadImgLink').classList.remove('visible');
-            document.getElementById('viewerHint').textContent = 'Drag to rotate 360°';
 
-            const raw = document.getElementById('modelPrompt').value.trim().toLowerCase();
-            const mainColor = detectColor(raw);
-            const isTall = raw.includes('tall') || raw.includes('big') || raw.includes('large');
-            const scaleY = isTall ? 1.35 : 1;
+            const raw = document.getElementById('modelPrompt').value.trim() || 'blonde hair emerald eye character';
+            if (mutate) mutationSeed++;
+            const rng = seededRandom(hashString(raw) + mutationSeed * 97);
 
-            const useMetal = raw.includes('metal') || raw.includes('sci-fi') || raw.includes('mech') || raw.includes('robot') || raw.includes('car') || raw.includes('sword');
-            const primaryMat = createRealisticMaterial(mainColor, useMetal, false);
-            const darkMat = createRealisticMaterial(0x1e293b, true, false);
-            const visorMat = new THREE.MeshStandardMaterial({
-                color: 0x38bdf8,
-                roughness: 0.12,
-                metalness: 0.85
-            });
-            const fieldMat = createRealisticMaterial(0x166534, false, true);
+            const { mainColor, hairColor, eyeColor, skinColor, capeColor, clothColor, surface, mods, archetype } = parsePrompt(raw);
+            currentModelName = archetype;
 
-            if (raw.includes('helmet') || raw.includes('head')) {
-                currentModelName = 'helmet';
-                addPart(new THREE.SphereGeometry(0.95, 18, 14), primaryMat, 0, 1.25 * scaleY, 0);
-                addPart(new THREE.BoxGeometry(1.15, 0.35, 0.65), visorMat, 0, 1.15 * scaleY, 0.58);
-                addPart(new THREE.BoxGeometry(0.22, 0.9 * scaleY, 0.7), darkMat, 0.92, 1.05 * scaleY, 0);
-                addPart(new THREE.BoxGeometry(0.22, 0.9 * scaleY, 0.7), darkMat, -0.92, 1.05 * scaleY, 0);
-                addPart(new THREE.BoxGeometry(0.24, 0.35, 1.35), darkMat, 0, 2.18 * scaleY, -0.05);
-            } else if (raw.includes('car') || raw.includes('vehicle')) {
-                currentModelName = 'car';
-                addPart(new THREE.BoxGeometry(1.5, 0.45, 3.0), primaryMat, 0, 0.55, 0);
-                addPart(new THREE.BoxGeometry(1.25, 0.45, 1.4), darkMat, 0, 0.95, -0.2);
-                const wheelGeom = new THREE.CylinderGeometry(0.36, 0.36, 0.28, 14);
-                wheelGeom.rotateZ(Math.PI / 2);
-                addPart(wheelGeom, darkMat, 0.82, 0.36, 1.0);
-                addPart(wheelGeom, darkMat, -0.82, 0.36, 1.0);
-                addPart(wheelGeom, darkMat, 0.82, 0.36, -1.0);
-                addPart(wheelGeom, darkMat, -0.82, 0.36, -1.0);
-            } else if (raw.includes('robot') || raw.includes('mech') || raw.includes('character')) {
-                currentModelName = 'robot';
-                addPart(new THREE.BoxGeometry(1.2, 1.25 * scaleY, 0.8), primaryMat, 0, 1.45 * scaleY, 0);
-                addPart(new THREE.BoxGeometry(0.75, 0.6, 0.7), darkMat, 0, 2.4 * scaleY, 0);
-                addPart(new THREE.BoxGeometry(0.5, 0.16, 0.12), visorMat, 0, 2.42 * scaleY, 0.35);
-                addPart(new THREE.BoxGeometry(0.35, 0.85, 0.4), darkMat, -0.35, 0.42, 0);
-                addPart(new THREE.BoxGeometry(0.35, 0.85, 0.4), darkMat, 0.35, 0.42, 0);
-                addPart(new THREE.BoxGeometry(0.3, 0.9, 0.32), darkMat, -0.82, 1.4 * scaleY, 0);
-                addPart(new THREE.BoxGeometry(0.3, 0.9, 0.32), darkMat, 0.82, 1.4 * scaleY, 0);
-            } else if (raw.includes('stadium') || raw.includes('arena')) {
-                currentModelName = 'stadium';
-                addPart(new THREE.BoxGeometry(2.6, 0.12, 1.8), fieldMat, 0, 0.06, 0);
-                addPart(new THREE.BoxGeometry(3.4, 0.35 * scaleY, 0.35), darkMat, 0, 0.175 * scaleY, 1.1);
-                addPart(new THREE.BoxGeometry(3.4, 0.35 * scaleY, 0.35), darkMat, 0, 0.175 * scaleY, -1.1);
-                addPart(new THREE.BoxGeometry(0.35, 0.35 * scaleY, 1.85), darkMat, 1.52, 0.175 * scaleY, 0);
-                addPart(new THREE.BoxGeometry(0.35, 0.35 * scaleY, 1.85), darkMat, -1.52, 0.175 * scaleY, 0);
-                addPart(new THREE.BoxGeometry(3.9, 0.65 * scaleY, 0.3), primaryMat, 0, 0.325 * scaleY, 1.42);
-                addPart(new THREE.BoxGeometry(3.9, 0.65 * scaleY, 0.3), primaryMat, 0, 0.325 * scaleY, -1.42);
-                addPart(new THREE.BoxGeometry(0.3, 0.65 * scaleY, 2.55), primaryMat, 1.8, 0.325 * scaleY, 0);
-                addPart(new THREE.BoxGeometry(0.3, 0.65 * scaleY, 2.55), primaryMat, -1.8, 0.325 * scaleY, 0);
-            } else if (raw.includes('tower')) {
-                currentModelName = 'tower';
-                addPart(new THREE.BoxGeometry(1.6, 0.3, 1.6), darkMat, 0, 0.15, 0);
-                addPart(new THREE.BoxGeometry(1.1, 1.2 * scaleY, 1.1), primaryMat, 0, 0.3 + 0.6 * scaleY, 0);
-                addPart(new THREE.BoxGeometry(1.3, 0.22, 1.3), darkMat, 0, 0.3 + 1.25 * scaleY, 0);
-                addPart(new THREE.BoxGeometry(0.75, 0.9 * scaleY, 0.75), primaryMat, 0, 0.3 + 1.8 * scaleY, 0);
-                addPart(new THREE.ConeGeometry(0.55, 0.65, 4), darkMat, 0, 0.3 + 2.55 * scaleY, 0);
-            } else if (raw.includes('gate') || raw.includes('arch')) {
-                currentModelName = 'gate';
-                addPart(new THREE.BoxGeometry(0.55, 2.0 * scaleY, 0.65), primaryMat, -1.0, 1.0 * scaleY, 0);
-                addPart(new THREE.BoxGeometry(0.55, 2.0 * scaleY, 0.65), primaryMat, 1.0, 1.0 * scaleY, 0);
-                addPart(new THREE.BoxGeometry(2.8, 0.45, 0.8), darkMat, 0, 2.0 * scaleY + 0.2, 0);
+            const primaryMat = createPBRMaterial(mainColor, surface);
+            const hairMat = createPBRMaterial(hairColor, 'hair');
+            const eyeMat = createPBRMaterial(eyeColor, 'eye');
+            const skinMat = createPBRMaterial(skinColor, 'skin');
+            const capeMat = createPBRMaterial(capeColor, 'fabric');
+            const clothMat = createPBRMaterial(clothColor, mods.hasArmor ? 'obsidian' : (raw.toLowerCase().includes('leather') ? 'leather' : 'fabric'));
+            const darkMat = createPBRMaterial(0x1e293b, 'leather');
+            const accentMat = createPBRMaterial(0xa855f7, 'neon');
+            const goldMat = createPBRMaterial(0xf59e0b, 'metal');
+            const grassMat = createPBRMaterial(0x166534, 'grass');
+            const stoneMat = createPBRMaterial(0x64748b, 'stone');
+
+            const sY = (mods.tall ? 1.28 : 1) * (mods.giant ? 1.16 : 1);
+            const sX = (mods.wide ? 1.28 : 1) * (mods.giant ? 1.16 : 1);
+            const yOffset = mods.floating ? 0.5 : 0;
+
+            if (archetype === 'character') {
+                // Boots & Legs
+                addPart(new THREE.BoxGeometry(0.32, 0.95 * sY, 0.36), darkMat, -0.26 * sX, 0.48 * sY + yOffset, 0);
+                addPart(new THREE.BoxGeometry(0.32, 0.95 * sY, 0.36), darkMat, 0.26 * sX, 0.48 * sY + yOffset, 0);
+                // Torso & Belt
+                addPart(new THREE.BoxGeometry(1.06 * sX, 1.15 * sY, 0.62), clothMat, 0, 1.52 * sY + yOffset, 0);
+                addPart(new THREE.BoxGeometry(1.12 * sX, 0.16, 0.66), goldMat, 0, 1.02 * sY + yOffset, 0);
+                // Shoulder Pauldrons if Armor
+                if (mods.hasArmor) {
+                    addPart(new THREE.SphereGeometry(0.32, 12, 10), goldMat, -0.72 * sX, 2.02 * sY + yOffset, 0);
+                    addPart(new THREE.SphereGeometry(0.32, 12, 10), goldMat, 0.72 * sX, 2.02 * sY + yOffset, 0);
+                }
+                // Cape if requested
+                if (mods.cape) {
+                    addPart(new THREE.BoxGeometry(1.18 * sX, 1.65 * sY, 0.08), capeMat, 0, 1.25 * sY + yOffset, -0.38, 0.12, 0, 0);
+                }
+                // Arms & Hands
+                addPart(new THREE.BoxGeometry(0.28, 0.85 * sY, 0.3), clothMat, -0.72 * sX, 1.55 * sY + yOffset, 0);
+                addPart(new THREE.BoxGeometry(0.28, 0.85 * sY, 0.3), clothMat, 0.72 * sX, 1.55 * sY + yOffset, 0);
+                addPart(new THREE.SphereGeometry(0.15, 12, 10), skinMat, -0.72 * sX, 1.06 * sY + yOffset, 0);
+                addPart(new THREE.SphereGeometry(0.15, 12, 10), skinMat, 0.72 * sX, 1.06 * sY + yOffset, 0);
+                // Equipped Sword / Shield
+                if (mods.hasSword) {
+                    addPart(new THREE.BoxGeometry(0.12, 1.45, 0.05), accentMat, 0.76 * sX, 1.65 * sY + yOffset, 0.35, 0.35, 0, 0);
+                    addPart(new THREE.BoxGeometry(0.45, 0.09, 0.14), goldMat, 0.76 * sX, 1.12 * sY + yOffset, 0.15, 0.35, 0, 0);
+                }
+                if (mods.hasShield) {
+                    addPart(new THREE.CylinderGeometry(0.55, 0.45, 0.1, 6), clothMat, -0.92 * sX, 1.45 * sY + yOffset, 0.15, 0, 0, Math.PI / 2);
+                }
+                // Head, Mouth, Eyes, Hair & Crown
+                addPart(new THREE.SphereGeometry(0.46, 20, 16), skinMat, 0, 2.52 * sY + yOffset, 0);
+                addPart(new THREE.BoxGeometry(0.2, 0.05, 0.06), createPBRMaterial(0xb91c1c, 'skin'), 0, 2.34 * sY + yOffset, 0.42);
+                addPart(new THREE.SphereGeometry(0.1, 16, 14), eyeMat, -0.17, 2.55 * sY + yOffset, 0.4, 0, -Math.PI / 2, 0);
+                addPart(new THREE.SphereGeometry(0.1, 16, 14), eyeMat, 0.17, 2.55 * sY + yOffset, 0.4, 0, -Math.PI / 2, 0);
+                if (mods.glasses) {
+                    addPart(new THREE.BoxGeometry(0.75, 0.16, 0.12), accentMat, 0, 2.56 * sY + yOffset, 0.46);
+                }
+                addPart(new THREE.SphereGeometry(0.5, 18, 14), hairMat, 0, 2.62 * sY + yOffset, -0.05);
+                addPart(new THREE.BoxGeometry(0.98, 0.68 * sY, 0.42), hairMat, 0, 2.38 * sY + yOffset, -0.26);
+                addPart(new THREE.BoxGeometry(0.86, 0.22, 0.25), hairMat, 0, 2.86 * sY + yOffset, 0.26, 0.2, 0, 0);
+                if (mods.crown) {
+                    addPart(new THREE.CylinderGeometry(0.36, 0.32, 0.22, 8), goldMat, 0, 3.05 * sY + yOffset, 0);
+                }
+            } else if (archetype === 'eye') {
+                addPart(new THREE.SphereGeometry(1.15, 32, 28), eyeMat, 0, 1.45 + yOffset, 0, 0, -Math.PI / 2, 0);
+                addPart(new THREE.TorusGeometry(1.22, 0.08, 10, 32), darkMat, 0, 1.45 + yOffset, 0);
+            } else if (archetype === 'hair') {
+                addPart(new THREE.SphereGeometry(0.95, 22, 18), hairMat, 0, 1.85 + yOffset, 0);
+                for (let i = -3; i <= 3; i++) {
+                    addPart(new THREE.BoxGeometry(0.24, 1.35 * sY, 0.26), hairMat, i * 0.26, 1.15 + yOffset, -0.45 + Math.abs(i) * 0.08, 0.12, 0, i * 0.06);
+                }
+            } else if (archetype === 'outfit') {
+                addPart(new THREE.BoxGeometry(1.4 * sX, 1.55 * sY, 0.78), clothMat, 0, 1.35 * sY + yOffset, 0);
+                addPart(new THREE.BoxGeometry(0.42, 1.2 * sY, 0.44), clothMat, -0.96 * sX, 1.4 * sY + yOffset, 0, 0, 0, 0.15);
+                addPart(new THREE.BoxGeometry(0.42, 1.2 * sY, 0.44), clothMat, 0.96 * sX, 1.4 * sY + yOffset, 0, 0, 0, -0.15);
+                addPart(new THREE.BoxGeometry(1.48 * sX, 0.2, 0.84), darkMat, 0, 0.65 * sY + yOffset, 0);
+                addPart(new THREE.BoxGeometry(0.14, 1.52 * sY, 0.82), goldMat, 0, 1.35 * sY + yOffset, 0);
+            } else if (archetype === 'dragon') {
+                addPart(new THREE.BoxGeometry(0.95, 0.85, 2.1), primaryMat, 0, 1.15 + yOffset, 0);
+                addPart(new THREE.BoxGeometry(0.55, 0.55, 0.95), primaryMat, 0, 1.85 + yOffset, 1.25, -0.35, 0, 0);
+                addPart(new THREE.ConeGeometry(0.12, 0.5, 5), goldMat, -0.2, 2.25 + yOffset, 1.0, -0.4, 0, 0.2);
+                addPart(new THREE.ConeGeometry(0.12, 0.5, 5), goldMat, 0.2, 2.25 + yOffset, 1.0, -0.4, 0, -0.2);
+                addPart(new THREE.BoxGeometry(0.35, 0.35, 1.8), darkMat, 0, 0.95 + yOffset, -1.75, 0.25, 0, 0);
+                addPart(new THREE.BoxGeometry(1.85, 0.08, 0.85), accentMat, -1.25, 1.55 + yOffset, 0.1, 0, 0, 0.32);
+                addPart(new THREE.BoxGeometry(1.85, 0.08, 0.85), accentMat, 1.25, 1.55 + yOffset, 0.1, 0, 0, -0.32);
+            } else if (archetype === 'sword' || archetype === 'katana') {
+                addPart(new THREE.CylinderGeometry(0.08, 0.1, 0.7, 10), darkMat, 0, 0.45 + yOffset, 0);
+                addPart(new THREE.SphereGeometry(0.14, 12, 10), goldMat, 0, 0.08 + yOffset, 0);
+                addPart(new THREE.BoxGeometry(archetype === 'katana' ? 0.5 : 0.95 * sX, 0.14, 0.26), goldMat, 0, 0.85 + yOffset, 0);
+                addPart(new THREE.BoxGeometry(0.22 * sX, 2.15 * sY, 0.07), primaryMat, 0, 1.95 * sY + yOffset, 0);
+                addPart(new THREE.BoxGeometry(0.06, 2.05 * sY, 0.09), accentMat, 0, 1.92 * sY + yOffset, 0);
+                addPart(new THREE.ConeGeometry(0.16 * sX, 0.38, 4), primaryMat, 0, 3.18 * sY + yOffset, 0, 0, Math.PI / 4, 0);
+            } else if (archetype === 'axe' || archetype === 'hammer') {
+                addPart(new THREE.CylinderGeometry(0.07, 0.09, 2.5 * sY, 10), darkMat, 0, 1.25 * sY + yOffset, 0);
+                if (archetype === 'hammer') {
+                    addPart(new THREE.BoxGeometry(1.35 * sX, 0.65, 0.65), primaryMat, 0, 2.2 * sY + yOffset, 0);
+                } else {
+                    addPart(new THREE.BoxGeometry(1.15 * sX, 0.65, 0.14), primaryMat, 0.35, 2.1 * sY + yOffset, 0);
+                    addPart(new THREE.BoxGeometry(0.22, 0.72, 0.18), accentMat, 0.88 * sX, 2.1 * sY + yOffset, 0);
+                }
+            } else if (archetype === 'shield') {
+                addPart(new THREE.CylinderGeometry(1.05 * sX, 0.85 * sX, 0.16, 6), primaryMat, 0, 1.35 + yOffset, 0, Math.PI / 2, 0, 0);
+                addPart(new THREE.CylinderGeometry(0.32, 0.32, 0.24, 12), accentMat, 0, 1.35 + yOffset, 0.08, Math.PI / 2, 0, 0);
+            } else if (archetype === 'staff') {
+                addPart(new THREE.CylinderGeometry(0.06, 0.08, 2.6 * sY, 10), darkMat, 0, 1.3 * sY + yOffset, 0);
+                addPart(new THREE.OctahedronGeometry(0.32, 0), accentMat, 0, 2.75 * sY + yOffset, 0);
+                addPart(new THREE.TorusGeometry(0.45, 0.05, 8, 20), goldMat, 0, 2.75 * sY + yOffset, 0);
+            } else if (archetype === 'gun') {
+                addPart(new THREE.BoxGeometry(0.28, 0.45, 1.85 * sY), primaryMat, 0, 1.15 + yOffset, 0.2);
+                addPart(new THREE.CylinderGeometry(0.08, 0.08, 1.3 * sY, 10), darkMat, 0, 1.22 + yOffset, 1.1, Math.PI / 2, 0, 0);
+                addPart(new THREE.BoxGeometry(0.22, 0.65, 0.32), darkMat, 0, 0.72 + yOffset, -0.35, 0.25, 0, 0);
+                addPart(new THREE.BoxGeometry(0.1, 0.12, 1.4 * sY), accentMat, 0, 1.42 + yOffset, 0.2);
+            } else if (archetype === 'crown') {
+                addPart(new THREE.CylinderGeometry(0.95 * sX, 0.85 * sX, 0.55, 12), goldMat, 0, 0.85 + yOffset, 0);
+                for (let i = 0; i < 8; i++) {
+                    const a = (i / 8) * Math.PI * 2;
+                    addPart(new THREE.ConeGeometry(0.16, 0.45, 4), accentMat, Math.cos(a) * 0.85 * sX, 1.32 + yOffset, Math.sin(a) * 0.85 * sX);
+                }
+            } else if (archetype === 'helmet') {
+                addPart(new THREE.SphereGeometry(0.95 * sX, 18, 14), primaryMat, 0, 1.25 * sY + yOffset, 0);
+                addPart(new THREE.BoxGeometry(1.15 * sX, 0.34, 0.65), accentMat, 0, 1.15 * sY + yOffset, 0.58);
+                addPart(new THREE.BoxGeometry(0.22, 0.9 * sY, 0.7), darkMat, 0.92 * sX, 1.05 * sY + yOffset, 0);
+                addPart(new THREE.BoxGeometry(0.22, 0.9 * sY, 0.7), darkMat, -0.92 * sX, 1.05 * sY + yOffset, 0);
+                addPart(new THREE.BoxGeometry(0.24, 0.35, 1.35), darkMat, 0, 2.18 * sY + yOffset, -0.05);
+            } else if (archetype === 'robot') {
+                addPart(new THREE.BoxGeometry(1.25 * sX, 1.3 * sY, 0.85), primaryMat, 0, 1.45 * sY + yOffset, 0);
+                addPart(new THREE.BoxGeometry(0.75, 0.6, 0.72), darkMat, 0, 2.42 * sY + yOffset, 0);
+                addPart(new THREE.BoxGeometry(0.52, 0.16, 0.14), accentMat, 0, 2.44 * sY + yOffset, 0.36);
+                addPart(new THREE.BoxGeometry(0.36, 0.9, 0.42), darkMat, -0.38, 0.45 + yOffset, 0);
+                addPart(new THREE.BoxGeometry(0.36, 0.9, 0.42), darkMat, 0.38, 0.45 + yOffset, 0);
+                addPart(new THREE.BoxGeometry(0.32, 0.95, 0.35), primaryMat, -0.88 * sX, 1.4 * sY + yOffset, 0);
+                addPart(new THREE.BoxGeometry(0.32, 0.95, 0.35), primaryMat, 0.88 * sX, 1.4 * sY + yOffset, 0);
+            } else if (archetype === 'drone' || archetype === 'helicopter') {
+                addPart(new THREE.SphereGeometry(0.65, 16, 12), primaryMat, 0, 1.55 + yOffset, 0);
+                addPart(new THREE.SphereGeometry(0.24, 12, 10), accentMat, 0, 1.55 + yOffset, 0.55);
+                for (const [dx, dz] of [[-1.1, -1.1], [1.1, -1.1], [-1.1, 1.1], [1.1, 1.1]]) {
+                    addPart(new THREE.BoxGeometry(0.14, 0.1, 1.4), darkMat, dx * 0.5, 1.55 + yOffset, dz * 0.5, 0, dx * dz > 0 ? -0.78 : 0.78, 0);
+                    addPart(new THREE.CylinderGeometry(0.45, 0.45, 0.05, 14), accentMat, dx, 1.65 + yOffset, dz);
+                }
+            } else if (archetype === 'car' || archetype === 'boat') {
+                addPart(new THREE.BoxGeometry(1.55 * sX, 0.46, 3.1 * sY), primaryMat, 0, 0.55 + yOffset, 0);
+                addPart(new THREE.BoxGeometry(1.28 * sX, 0.46, 1.45), darkMat, 0, 0.96 + yOffset, -0.18);
+                if (archetype === 'car') {
+                    const wGeom = new THREE.CylinderGeometry(0.38, 0.38, 0.28, 14);
+                    wGeom.rotateZ(Math.PI / 2);
+                    addPart(wGeom, darkMat, 0.85 * sX, 0.38 + yOffset, 1.05);
+                    addPart(wGeom, darkMat, -0.85 * sX, 0.38 + yOffset, 1.05);
+                    addPart(wGeom, darkMat, 0.85 * sX, 0.38 + yOffset, -1.05);
+                    addPart(wGeom, darkMat, -0.85 * sX, 0.38 + yOffset, -1.05);
+                }
+            } else if (archetype === 'spaceship' || archetype === 'rocket') {
+                addPart(new THREE.ConeGeometry(0.65 * sX, 3.1 * sY, 6), primaryMat, 0, 1.2 + yOffset, 0, Math.PI / 2, 0, 0);
+                addPart(new THREE.BoxGeometry(3.2 * sX, 0.12, 1.1), darkMat, 0, 1.15 + yOffset, -0.35);
+                addPart(new THREE.BoxGeometry(0.42, 0.36, 0.85), accentMat, 0, 1.42 + yOffset, 0.25);
+                addPart(new THREE.CylinderGeometry(0.24, 0.32, 0.5, 12), accentMat, -0.45, 1.15 + yOffset, -1.55, Math.PI / 2, 0, 0);
+                addPart(new THREE.CylinderGeometry(0.24, 0.32, 0.5, 12), accentMat, 0.45, 1.15 + yOffset, -1.55, Math.PI / 2, 0, 0);
+            } else if (archetype === 'tank') {
+                addPart(new THREE.BoxGeometry(1.7 * sX, 0.55, 2.7), primaryMat, 0, 0.52 + yOffset, 0);
+                addPart(new THREE.BoxGeometry(0.38, 0.42, 2.9), darkMat, 0.92 * sX, 0.35 + yOffset, 0);
+                addPart(new THREE.BoxGeometry(0.38, 0.42, 2.9), darkMat, -0.92 * sX, 0.35 + yOffset, 0);
+                addPart(new THREE.BoxGeometry(1.15, 0.45, 1.25), darkMat, 0, 1.0 + yOffset, -0.1);
+                addPart(new THREE.CylinderGeometry(0.11, 0.13, 1.85, 10), accentMat, 0, 1.02 + yOffset, 1.15, Math.PI / 2, 0, 0);
+            } else if (archetype === 'stadium') {
+                addPart(new THREE.BoxGeometry(2.6 * sX, 0.12, 1.8), grassMat, 0, 0.06, 0);
+                addPart(new THREE.BoxGeometry(3.4 * sX, 0.35 * sY, 0.35), darkMat, 0, 0.175 * sY, 1.1);
+                addPart(new THREE.BoxGeometry(3.4 * sX, 0.35 * sY, 0.35), darkMat, 0, 0.175 * sY, -1.1);
+                addPart(new THREE.BoxGeometry(0.35, 0.35 * sY, 1.85), darkMat, 1.52 * sX, 0.175 * sY, 0);
+                addPart(new THREE.BoxGeometry(0.35, 0.35 * sY, 1.85), darkMat, -1.52 * sX, 0.175 * sY, 0);
+                addPart(new THREE.BoxGeometry(3.9 * sX, 0.65 * sY, 0.3), primaryMat, 0, 0.325 * sY, 1.42);
+                addPart(new THREE.BoxGeometry(3.9 * sX, 0.65 * sY, 0.3), primaryMat, 0, 0.325 * sY, -1.42);
+                addPart(new THREE.BoxGeometry(0.3, 0.65 * sY, 2.55), primaryMat, 1.8 * sX, 0.325 * sY, 0);
+                addPart(new THREE.BoxGeometry(0.3, 0.65 * sY, 2.55), primaryMat, -1.8 * sX, 0.325 * sY, 0);
+            } else if (archetype === 'castle') {
+                addPart(new THREE.BoxGeometry(2.2 * sX, 1.35 * sY, 2.2), primaryMat, 0, 0.675 * sY, 0);
+                for (const [cx, cz] of [[-1.15 * sX, -1.15], [1.15 * sX, -1.15], [-1.15 * sX, 1.15], [1.15 * sX, 1.15]]) {
+                    addPart(new THREE.CylinderGeometry(0.34, 0.38, 2.0 * sY, 10), darkMat, cx, 1.0 * sY, cz);
+                    addPart(new THREE.ConeGeometry(0.42, 0.55, 10), accentMat, cx, 2.25 * sY, cz);
+                }
+            } else if (archetype === 'tower') {
+                addPart(new THREE.BoxGeometry(1.6 * sX, 0.3, 1.6), darkMat, 0, 0.15, 0);
+                addPart(new THREE.BoxGeometry(1.1 * sX, 1.2 * sY, 1.1), primaryMat, 0, 0.3 + 0.6 * sY, 0);
+                addPart(new THREE.BoxGeometry(1.3 * sX, 0.22, 1.3), darkMat, 0, 0.3 + 1.25 * sY, 0);
+                addPart(new THREE.BoxGeometry(0.75 * sX, 0.9 * sY, 0.75), primaryMat, 0, 0.3 + 1.8 * sY, 0);
+                addPart(new THREE.ConeGeometry(0.55 * sX, 0.65, 4), accentMat, 0, 0.3 + 2.55 * sY, 0);
+            } else if (archetype === 'bridge') {
+                addPart(new THREE.BoxGeometry(3.6 * sX, 0.2, 1.2), primaryMat, 0, 0.85 * sY, 0);
+                addPart(new THREE.BoxGeometry(0.45, 0.9 * sY, 1.25), darkMat, -1.4 * sX, 0.45 * sY, 0);
+                addPart(new THREE.BoxGeometry(0.45, 0.9 * sY, 1.25), darkMat, 1.4 * sX, 0.45 * sY, 0);
+                addPart(new THREE.BoxGeometry(3.6 * sX, 0.25, 0.1), accentMat, 0, 1.08 * sY, 0.55);
+                addPart(new THREE.BoxGeometry(3.6 * sX, 0.25, 0.1), accentMat, 0, 1.08 * sY, -0.55);
+            } else if (archetype === 'gate') {
+                addPart(new THREE.BoxGeometry(0.55, 2.1 * sY, 0.65), primaryMat, -1.05 * sX, 1.05 * sY, 0);
+                addPart(new THREE.BoxGeometry(0.55, 2.1 * sY, 0.65), primaryMat, 1.05 * sX, 1.05 * sY, 0);
+                addPart(new THREE.BoxGeometry(2.9 * sX, 0.45, 0.82), darkMat, 0, 2.1 * sY + 0.2, 0);
+                addPart(new THREE.BoxGeometry(1.55 * sX, 1.9 * sY, 0.08), accentMat, 0, 0.95 * sY, 0);
+            } else if (archetype === 'pillar') {
+                addPart(new THREE.BoxGeometry(1.1, 0.28, 1.1), darkMat, 0, 0.14, 0);
+                addPart(new THREE.CylinderGeometry(0.36, 0.42, 2.2 * sY, 12), primaryMat, 0, 0.28 + 1.1 * sY, 0);
+                addPart(new THREE.BoxGeometry(1.1, 0.28, 1.1), darkMat, 0, 0.28 + 2.2 * sY + 0.14, 0);
+            } else if (archetype === 'stairs') {
+                for (let i = 0; i < 6; i++) {
+                    addPart(new THREE.BoxGeometry(1.5 * sX, 0.25 * sY, 0.45), i % 2 === 0 ? primaryMat : darkMat, 0, 0.125 * sY + i * 0.25 * sY, -1.0 + i * 0.4);
+                }
+            } else if (archetype === 'house' || archetype === 'pyramid') {
+                if (archetype === 'pyramid') {
+                    addPart(new THREE.ConeGeometry(1.85 * sX, 2.2 * sY, 4), primaryMat, 0, 1.1 * sY, 0, 0, Math.PI / 4, 0);
+                } else {
+                    addPart(new THREE.BoxGeometry(2.0 * sX, 1.35 * sY, 1.8), primaryMat, 0, 0.675 * sY, 0);
+                    addPart(new THREE.ConeGeometry(1.65 * sX, 0.95, 4), darkMat, 0, 1.35 * sY + 0.45, 0, 0, Math.PI / 4, 0);
+                    addPart(new THREE.BoxGeometry(0.45, 0.75, 0.1), accentMat, 0, 0.38, 0.91);
+                }
+            } else if (archetype === 'wall' || archetype === 'platform') {
+                addPart(new THREE.BoxGeometry(3.2 * sX, archetype === 'wall' ? 2.1 * sY : 0.35, archetype === 'wall' ? 0.45 : 2.6), primaryMat, 0, archetype === 'wall' ? 1.05 * sY : 0.18, 0);
+            } else if (archetype === 'chest' || archetype === 'table' || archetype === 'chair') {
+                addPart(new THREE.BoxGeometry(1.5 * sX, 0.75 * sY, 0.95), primaryMat, 0, 0.38 * sY, 0);
+                addPart(new THREE.BoxGeometry(1.56 * sX, 0.25, 1.0), goldMat, 0, 0.85 * sY, 0);
+            } else if (archetype === 'tree') {
+                addPart(new THREE.CylinderGeometry(0.18, 0.28, 1.4 * sY, 8), createPBRMaterial(0x78350f, 'wood'), 0, 0.7 * sY, 0);
+                addPart(new THREE.ConeGeometry(1.1 * sX, 1.3, 8), primaryMat, 0, 1.6 * sY, 0);
+                addPart(new THREE.ConeGeometry(0.82 * sX, 1.1, 8), primaryMat, 0, 2.25 * sY, 0);
+            } else if (archetype === 'crystal' || archetype === 'rock') {
+                const count = 4 + Math.floor(rng() * 4);
+                for (let i = 0; i < count; i++) {
+                    const h = (1.1 + rng() * 1.4) * sY;
+                    const r = 0.22 + rng() * 0.2;
+                    const ox = (rng() - 0.5) * 0.9;
+                    const oz = (rng() - 0.5) * 0.9;
+                    const geom = archetype === 'rock' ? new THREE.DodecahedronGeometry(r * 1.8, 0) : new THREE.ConeGeometry(r, h, 5);
+                    addPart(geom, archetype === 'rock' ? stoneMat : primaryMat, ox, h * 0.5 + yOffset, oz, (rng() - 0.5) * 0.35, rng() * 3, (rng() - 0.5) * 0.35);
+                }
             } else {
-                currentModelName = 'crate';
-                addPart(new THREE.BoxGeometry(1.5, 1.5 * scaleY, 1.5), darkMat, 0, 0.75 * scaleY, 0);
-                addPart(new THREE.BoxGeometry(1.62, 0.22, 1.62), primaryMat, 0, 0.12, 0);
-                addPart(new THREE.BoxGeometry(1.62, 0.22, 1.62), primaryMat, 0, 1.5 * scaleY - 0.1, 0);
-                addPart(new THREE.BoxGeometry(0.24, 1.52 * scaleY, 1.62), primaryMat, 0, 0.75 * scaleY, 0);
+                currentModelName = raw.split(/\s+/)[0].replace(/[^a-z0-9]/gi, '') || 'artifact';
+                const tiers = 2 + Math.floor(rng() * 3);
+                let curY = 0.2 + yOffset;
+                for (let i = 0; i < tiers; i++) {
+                    const w = (1.5 - i * 0.28) * sX;
+                    const h = (0.45 + rng() * 0.45) * sY;
+                    const geom = i % 2 === 0
+                        ? new THREE.BoxGeometry(w, h, w)
+                        : new THREE.CylinderGeometry(w * 0.5, w * 0.6, h, 8);
+                    addPart(geom, i % 2 === 0 ? darkMat : primaryMat, 0, curY + h * 0.5, 0, 0, rng() * 0.8, 0);
+                    curY += h;
+                }
+                addPart(new THREE.OctahedronGeometry(0.42, 0), accentMat, 0, curY + 0.48, 0);
             }
 
-            document.getElementById('modelStatus').textContent = 'Fast 3D (PBR): ' + currentModelName.toUpperCase();
+            if (mods.winged && archetype !== 'dragon') {
+                addPart(new THREE.BoxGeometry(1.4, 0.08, 0.55), accentMat, -1.15 * sX, 1.55 * sY + yOffset, -0.1, 0, 0, 0.35);
+                addPart(new THREE.BoxGeometry(1.4, 0.08, 0.55), accentMat, 1.15 * sX, 1.55 * sY + yOffset, -0.1, 0, 0, -0.35);
+            }
+            if (mods.spiky) {
+                for (const sx of [-0.75 * sX, 0.75 * sX]) {
+                    addPart(new THREE.ConeGeometry(0.14, 0.55, 5), accentMat, sx, 1.75 * sY + yOffset, 0, 0, 0, sx > 0 ? -0.6 : 0.6);
+                }
+            }
+            if (mods.ring) {
+                addPart(new THREE.TorusGeometry(1.35 * sX, 0.06, 8, 28), accentMat, 0, 1.35 * sY + yOffset, 0, Math.PI / 2.4, 0, 0);
+            }
+
+            document.getElementById('modelStatus').textContent = `Built: ${currentModelName.toUpperCase()} (${surface.toUpperCase()})`;
         }
 
         function triggerBlobDownload(blob, filename) {
@@ -1280,7 +1642,7 @@
 
         function exportOBJString() {
             currentGroup.updateMatrixWorld(true);
-            let objLines = ['# Obsidian Field 3D Studio Export', 'o ' + currentModelName];
+            let objLines = ['# Obsidian Field 3D Engine Export', 'o ' + currentModelName];
             let vertexOffset = 1;
 
             currentGroup.traverse((child) => {
