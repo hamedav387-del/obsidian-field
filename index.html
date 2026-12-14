@@ -332,65 +332,21 @@
             line-height: 1.5;
             margin: 0 0 12px 0;
         }
-        .api-box {
-            background-color: #0b0f19;
-            border: 1px solid #1e293b;
-            border-radius: 10px;
-            padding: 10px 12px;
-            margin-bottom: 12px;
-        }
-        .api-box-label {
-            display: flex;
-            justify-content: space-between;
-            font-size: 0.78rem;
-            color: #c4b5fd;
-            margin-bottom: 6px;
-            gap: 8px;
-        }
-        .api-box-label a {
-            color: #a855f7;
-            text-decoration: none;
-            white-space: nowrap;
-        }
-        .api-row {
-            display: flex;
-            gap: 8px;
-        }
-        .api-row input {
-            flex: 1;
-            padding: 8px 10px;
-            border-radius: 8px;
-            border: 1px solid #283548;
-            background-color: #131b2e;
-            color: #ffffff;
-            font-size: 0.84rem;
-            outline: none;
-        }
-        .save-key-btn {
-            background-color: #283548;
-            color: #e9d5ff;
-            border: none;
-            border-radius: 8px;
-            padding: 0 12px;
-            font-size: 0.8rem;
-            font-weight: 600;
-            cursor: pointer;
-        }
         .prompt-row {
             display: flex;
             flex-direction: column;
             gap: 8px;
-            margin-bottom: 10px;
+            margin-bottom: 12px;
         }
         .prompt-row input {
             width: 100%;
             box-sizing: border-box;
-            padding: 11px 12px;
+            padding: 12px 13px;
             border-radius: 10px;
             border: 1px solid #283548;
             background-color: #0b0f19;
             color: #ffffff;
-            font-size: 0.92rem;
+            font-size: 0.94rem;
             outline: none;
         }
         .prompt-row input:focus {
@@ -401,7 +357,7 @@
             gap: 8px;
         }
         .ai-gen-btn {
-            flex: 1;
+            flex: 1.3;
             background: linear-gradient(135deg, #a855f7 0%, #6366f1 100%);
             color: #ffffff;
             border: none;
@@ -416,6 +372,7 @@
             cursor: not-allowed;
         }
         .fast-gen-btn {
+            flex: 1;
             background-color: #1e293b;
             color: #e9d5ff;
             border: 1px solid #334155;
@@ -425,23 +382,28 @@
             font-size: 0.86rem;
             cursor: pointer;
         }
-        .presets-row {
+        .format-row {
             display: flex;
             flex-wrap: wrap;
-            gap: 6px;
-            margin-bottom: 12px;
-        }
-        .preset-chip {
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
             background-color: #0b0f19;
-            color: #c4b5fd;
+            border: 1px solid #1e293b;
+            border-radius: 10px;
+            padding: 9px 12px;
+            margin-bottom: 12px;
+            font-size: 0.8rem;
+            color: #cbd5e1;
+        }
+        .format-select {
+            background-color: #131b2e;
+            color: #e9d5ff;
             border: 1px solid #283548;
             border-radius: 8px;
-            padding: 5px 10px;
-            font-size: 0.78rem;
-            cursor: pointer;
-        }
-        .preset-chip:hover {
-            border-color: #a855f7;
+            padding: 5px 9px;
+            font-size: 0.8rem;
+            outline: none;
         }
         .viewer-wrap {
             width: 100%;
@@ -453,16 +415,29 @@
             position: relative;
             touch-action: none;
         }
+        .ai-result-img {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: none;
+            z-index: 5;
+        }
+        .ai-result-img.visible {
+            display: block;
+        }
         .viewer-hint {
             position: absolute;
             bottom: 10px;
             left: 10px;
             font-size: 0.75rem;
             color: #9ca3af;
-            background: rgba(11, 15, 25, 0.75);
+            background: rgba(11, 15, 25, 0.78);
             padding: 4px 8px;
             border-radius: 6px;
             pointer-events: none;
+            z-index: 10;
         }
         .viewer-actions {
             display: flex;
@@ -480,8 +455,9 @@
         .download-group {
             display: flex;
             gap: 8px;
+            flex-wrap: wrap;
         }
-        .download-obj-btn {
+        .download-3d-btn {
             background-color: #10b981;
             color: #052e16;
             border: none;
@@ -493,7 +469,7 @@
             text-decoration: none;
             display: inline-block;
         }
-        .download-glb-btn {
+        .download-img-btn {
             background-color: #a855f7;
             color: #ffffff;
             border: none;
@@ -505,7 +481,7 @@
             text-decoration: none;
             display: none;
         }
-        .download-glb-btn.visible {
+        .download-img-btn.visible {
             display: inline-block;
         }
 
@@ -667,10 +643,10 @@
                 <div class="icon-box">
                     <svg viewBox="0 0 24 24"><path d="M12 2L2 7l10 5 10-5-10-5zm0 7.5L5.2 6.5 12 3.5l6.8 3L12 9.5zm-10 3L12 17.5l10-5v2.3l-10 5-10-5v-2.3zm0 4.5L12 22l10-5v2.3l-10 5-10-5V17z"/></svg>
                 </div>
-                <span class="launch-pill">AI + 3D Studio &rarr;</span>
+                <span class="launch-pill">Open Studio &rarr;</span>
             </div>
-            <h2>3D Object Studio</h2>
-            <p>Generate AI 3D models via Meshy API or build instant free procedural meshes (helmet, car, robot, stadium, tower, gate) with .OBJ export.</p>
+            <h2>3D & Concept Studio</h2>
+            <p>Type any prompt for free AI renders (PNG/JPG/WEBP), or use Fast 3D with PBR textures and export in .GLB, .GLTF, .OBJ, or .STL.</p>
         </div>
 
         <div class="card">
@@ -731,48 +707,49 @@
 
         <div class="studio-container">
             <div class="generator-header">
-                <h2>3D Object Studio</h2>
-                <span class="badge-free">AI + Fast Mode</span>
+                <h2>Free Prompt Studio</h2>
+                <span class="badge-free">GLB / GLTF / OBJ / STL</span>
             </div>
-            <p class="generator-desc">Use <strong>Fast Shape</strong> for instant free 3D meshes (helmet, car, robot, stadium, tower, gate), or add a Meshy API key for <strong>Generate with AI</strong>.</p>
-
-            <div class="api-box">
-                <div class="api-box-label">
-                    <span>Meshy AI API Key (Saved in your browser)</span>
-                    <a href="https://www.meshy.ai" target="_blank" rel="noopener">Meshy.ai &rarr;</a>
-                </div>
-                <div class="api-row">
-                    <input type="password" id="aiApiKeyInput" placeholder="msy_...">
-                    <button type="button" class="save-key-btn" onclick="saveApiKey()">Save Key</button>
-                </div>
-            </div>
+            <p class="generator-desc">Type <strong>anything</strong> in English for <strong>Free AI Render</strong> (PNG/JPG/WEBP), or use <strong>Fast 3D</strong> for instant PBR mesh export in <strong>.GLB</strong>, <strong>.GLTF</strong>, <strong>.OBJ</strong>, or <strong>.STL</strong>.</p>
 
             <div class="prompt-row">
-                <input type="text" id="modelPrompt" value="purple sci-fi helmet" placeholder="Try: helmet, car, robot, stadium, tower, gate...">
+                <input type="text" id="modelPrompt" value="futuristic purple obsidian stadium" placeholder="Type anything you want to build...">
                 <div class="gen-buttons-row">
-                    <button type="button" class="ai-gen-btn" id="aiGenBtn" onclick="generateWithAI()">Generate with AI</button>
-                    <button type="button" class="fast-gen-btn" onclick="buildFromPrompt()">Fast Shape</button>
+                    <button type="button" class="ai-gen-btn" id="aiGenBtn" onclick="generateFreeAI()">Free AI Render</button>
+                    <button type="button" class="fast-gen-btn" onclick="buildFromPrompt()">Fast 3D</button>
                 </div>
             </div>
 
-            <div class="presets-row">
-                <button type="button" class="preset-chip" onclick="usePreset('purple sci-fi helmet')">Helmet</button>
-                <button type="button" class="preset-chip" onclick="usePreset('purple sports car')">Car</button>
-                <button type="button" class="preset-chip" onclick="usePreset('purple mech robot')">Robot</button>
-                <button type="button" class="preset-chip" onclick="usePreset('purple stadium')">Stadium</button>
-                <button type="button" class="preset-chip" onclick="usePreset('tall sci-fi tower')">Tower</button>
-                <button type="button" class="preset-chip" onclick="usePreset('obsidian gate')">Gate</button>
+            <div class="format-row">
+                <label>
+                    3D Format:
+                    <select id="meshFormatSelect" class="format-select" onchange="update3DButtonLabel()">
+                        <option value="glb">.GLB (Binary 3D)</option>
+                        <option value="gltf">.GLTF (JSON 3D)</option>
+                        <option value="obj">.OBJ (Mesh)</option>
+                        <option value="stl">.STL (ASCII 3D)</option>
+                    </select>
+                </label>
+                <label>
+                    Image Format:
+                    <select id="imgFormatSelect" class="format-select" onchange="updateImageDownloadLink()">
+                        <option value="png">.PNG</option>
+                        <option value="jpg">.JPG</option>
+                        <option value="webp">.WEBP</option>
+                    </select>
+                </label>
             </div>
 
             <div class="viewer-wrap" id="viewerWrap">
-                <div class="viewer-hint">Drag to rotate 360°</div>
+                <img id="aiResultImg" class="ai-result-img" alt="Generated Render" crossorigin="anonymous">
+                <div class="viewer-hint" id="viewerHint">Drag to rotate 360°</div>
             </div>
 
             <div class="viewer-actions">
                 <span class="model-status" id="modelStatus">Ready</span>
                 <div class="download-group">
-                    <a id="downloadGlbLink" class="download-glb-btn" href="#" download="obsidian-ai-model.glb" target="_blank" rel="noopener">Download .GLB</a>
-                    <button type="button" class="download-obj-btn" onclick="downloadOBJ()">Download .OBJ</button>
+                    <a id="downloadImgLink" class="download-img-btn" href="#" download="obsidian-render.png">Download .PNG</a>
+                    <button type="button" class="download-3d-btn" id="download3dBtn" onclick="download3DModel()">Download .GLB</button>
                 </div>
             </div>
         </div>
@@ -819,13 +796,13 @@
         </div>
     </div>
 
-    <!-- Three.js CDN -->
+    <!-- Three.js CDN + GLTFExporter -->
     <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/exporters/GLTFExporter.js"></script>
     <script>
         /* ---------------- AUTH LOGIC ---------------- */
         const USERS_KEY = 'obsidian_field_users_v1';
         const CURRENT_USER_KEY = 'obsidian_field_current_user_v1';
-        const AI_KEY_STORAGE = 'obsidian_field_meshy_api_key';
 
         function getUsers() {
             try { return JSON.parse(localStorage.getItem(USERS_KEY) || '[]'); } catch { return []; }
@@ -931,33 +908,17 @@
         }
         renderAuthBar();
 
-        /* ---------------- API KEY MANAGEMENT ---------------- */
-        function saveApiKey() {
-            const val = document.getElementById('aiApiKeyInput').value.trim();
-            if (val) {
-                localStorage.setItem(AI_KEY_STORAGE, val);
-                document.getElementById('modelStatus').textContent = 'API Key saved locally!';
-            } else {
-                localStorage.removeItem(AI_KEY_STORAGE);
-                document.getElementById('modelStatus').textContent = 'API Key cleared.';
-            }
-        }
-
-        function loadSavedApiKey() {
-            const saved = localStorage.getItem(AI_KEY_STORAGE) || '';
-            document.getElementById('aiApiKeyInput').value = saved;
-        }
-
         /* ---------------- STUDIO PAGE & 3D GENERATOR ---------------- */
         let scene, camera, renderer, currentGroup;
         let isDragging = false, prevX = 0, prevY = 0;
-        let currentModelName = 'helmet';
+        let currentModelName = 'stadium';
         let is3DInitialized = false;
+        let latestAiSourceUrl = '';
 
         function openStudioPage() {
             document.getElementById('studioPage').classList.add('open');
             document.body.style.overflow = 'hidden';
-            loadSavedApiKey();
+            update3DButtonLabel();
             if (!is3DInitialized) {
                 init3D();
                 is3DInitialized = true;
@@ -969,6 +930,32 @@
         function closeStudioPage() {
             document.getElementById('studioPage').classList.remove('open');
             document.body.style.overflow = '';
+        }
+
+        function update3DButtonLabel() {
+            const fmt = document.getElementById('meshFormatSelect').value.toUpperCase();
+            document.getElementById('download3dBtn').textContent = `Download .${fmt}`;
+        }
+
+        function updateImageDownloadLink() {
+            const fmt = document.getElementById('imgFormatSelect').value;
+            const dlImg = document.getElementById('downloadImgLink');
+            dlImg.textContent = `Download .${fmt.toUpperCase()}`;
+            dlImg.download = `obsidian-render.${fmt}`;
+            if (!latestAiSourceUrl) return;
+
+            const imgEl = document.getElementById('aiResultImg');
+            try {
+                const canvas = document.createElement('canvas');
+                canvas.width = imgEl.naturalWidth || 768;
+                canvas.height = imgEl.naturalHeight || 512;
+                const ctx = canvas.getContext('2d');
+                ctx.drawImage(imgEl, 0, 0, canvas.width, canvas.height);
+                const mime = fmt === 'jpg' ? 'image/jpeg' : (fmt === 'webp' ? 'image/webp' : 'image/png');
+                dlImg.href = canvas.toDataURL(mime, 0.92);
+            } catch {
+                dlImg.href = latestAiSourceUrl;
+            }
         }
 
         function resize3DViewer() {
@@ -998,11 +985,11 @@
             const ambient = new THREE.AmbientLight(0xffffff, 0.85);
             scene.add(ambient);
 
-            const dirLight = new THREE.DirectionalLight(0xffffff, 1.1);
+            const dirLight = new THREE.DirectionalLight(0xffffff, 1.15);
             dirLight.position.set(5, 8, 6);
             scene.add(dirLight);
 
-            const rimLight = new THREE.DirectionalLight(0xa855f7, 0.8);
+            const rimLight = new THREE.DirectionalLight(0xa855f7, 0.85);
             rimLight.position.set(-5, 3, -5);
             scene.add(rimLight);
 
@@ -1052,81 +1039,102 @@
             }
         }
 
-        /* ---------------- REAL AI TEXT-TO-3D (MESHY API) ---------------- */
-        async function generateWithAI() {
-            const apiKey = document.getElementById('aiApiKeyInput').value.trim();
-            const promptText = document.getElementById('modelPrompt').value.trim();
+        /* ---------------- FREE ANY-PROMPT AI RENDER ---------------- */
+        function generateFreeAI() {
+            const promptRaw = document.getElementById('modelPrompt').value.trim();
             const statusEl = document.getElementById('modelStatus');
             const aiBtn = document.getElementById('aiGenBtn');
-            const glbLink = document.getElementById('downloadGlbLink');
+            const imgEl = document.getElementById('aiResultImg');
+            const dlImg = document.getElementById('downloadImgLink');
+            const hintEl = document.getElementById('viewerHint');
 
-            if (!apiKey) {
-                statusEl.textContent = 'Enter a Meshy API Key first (or use Fast Shape).';
-                document.getElementById('aiApiKeyInput').focus();
-                return;
-            }
-            if (!promptText) {
-                statusEl.textContent = 'Type a prompt first.';
+            if (!promptRaw) {
+                statusEl.textContent = 'Type anything first!';
                 return;
             }
 
-            localStorage.setItem(AI_KEY_STORAGE, apiKey);
             aiBtn.disabled = true;
-            glbLink.classList.remove('visible');
-            statusEl.textContent = 'Connecting to Meshy AI...';
+            statusEl.textContent = 'Generating AI render...';
+            hintEl.textContent = 'AI Render Preview';
 
-            try {
-                const createRes = await fetch('https://api.meshy.ai/openapi/v2/text-to-3d', {
-                    method: 'POST',
-                    headers: {
-                        'Authorization': 'Bearer ' + apiKey,
-                        'Content-Type': 'application/json'
-                    },
-                    body: JSON.stringify({
-                        mode: 'preview',
-                        prompt: promptText,
-                        art_style: 'realistic',
-                        should_remesh: true
-                    })
-                });
+            const fullPrompt = encodeURIComponent(
+                promptRaw + ', high detail 3D game asset render, PBR materials, studio lighting, clean composition'
+            );
+            const seed = Math.floor(Math.random() * 100000);
+            const url = `https://image.pollinations.ai/prompt/${fullPrompt}?width=768&height=512&nologo=true&seed=${seed}`;
+            latestAiSourceUrl = url;
 
-                const createData = await createRes.json().catch(() => ({}));
-                if (!createRes.ok || !createData.result) {
-                    throw new Error(createData.message || ('HTTP ' + createRes.status + ' - check API key/credits'));
-                }
-
-                const taskId = createData.result;
-                statusEl.textContent = 'AI Building 3D Model: 0%';
-
-                let glbUrl = null;
-                for (let attempt = 0; attempt < 60; attempt++) {
-                    await new Promise(r => setTimeout(r, 3000));
-                    const pollRes = await fetch(`https://api.meshy.ai/openapi/v2/text-to-3d/${taskId}`, {
-                        headers: { 'Authorization': 'Bearer ' + apiKey }
-                    });
-                    const taskData = await pollRes.json().catch(() => ({}));
-
-                    if (taskData.status === 'SUCCEEDED' && taskData.model_urls && taskData.model_urls.glb) {
-                        glbUrl = taskData.model_urls.glb;
-                        break;
-                    } else if (taskData.status === 'FAILED' || taskData.status === 'EXPIRED') {
-                        throw new Error(taskData.task_error?.message || 'AI task failed');
-                    } else {
-                        const prog = taskData.progress || 10;
-                        statusEl.textContent = `AI Building 3D Model: ${prog}%`;
-                    }
-                }
-
-                if (!glbUrl) throw new Error('Timed out waiting for AI model.');
-
-                glbLink.href = glbUrl;
-                glbLink.classList.add('visible');
-                statusEl.textContent = 'AI Ready! Click Download .GLB';
-            } catch (err) {
-                statusEl.textContent = 'AI Error: ' + err.message;
-            } finally {
+            imgEl.onload = () => {
+                imgEl.classList.add('visible');
+                dlImg.href = url;
+                dlImg.classList.add('visible');
+                updateImageDownloadLink();
+                statusEl.textContent = 'AI Ready: ' + promptRaw;
                 aiBtn.disabled = false;
+            };
+
+            imgEl.onerror = () => {
+                statusEl.textContent = 'Could not load AI render; using Fast 3D.';
+                aiBtn.disabled = false;
+                buildFromPrompt();
+            };
+
+            imgEl.src = url;
+        }
+
+        /* ---------------- PROCEDURAL PBR TEXTURES ---------------- */
+        function makeNoiseTexture(baseHex, accentHex, repeatX = 4, repeatY = 4, stripeMode = false) {
+            const canvas = document.createElement('canvas');
+            canvas.width = 256;
+            canvas.height = 256;
+            const ctx = canvas.getContext('2d');
+
+            ctx.fillStyle = baseHex;
+            ctx.fillRect(0, 0, 256, 256);
+
+            for (let i = 0; i < 4500; i++) {
+                const x = Math.random() * 256;
+                const y = Math.random() * 256;
+                const size = 1 + Math.random() * 2.5;
+                ctx.fillStyle = accentHex;
+                ctx.globalAlpha = 0.06 + Math.random() * 0.16;
+                ctx.fillRect(x, y, size, size);
             }
+
+            if (stripeMode) {
+                ctx.globalAlpha = 0.14;
+                ctx.fillStyle = '#ffffff';
+                for (let y = 0; y < 256; y += 16) {
+                    ctx.fillRect(0, y, 256, 2);
+                }
+            }
+
+            ctx.globalAlpha = 1;
+            const tex = new THREE.CanvasTexture(canvas);
+            tex.wrapS = THREE.RepeatWrapping;
+            tex.wrapT = THREE.RepeatWrapping;
+            tex.repeat.set(repeatX, repeatY);
+            return tex;
+        }
+
+        function createRealisticMaterial(colorHex, isMetal = false, isGrass = false) {
+            const hexStr = '#' + colorHex.toString(16).padStart(6, '0');
+            const accentHex = isGrass ? '#dcfce7' : (isMetal ? '#e2e8f0' : '#0f172a');
+            const map = makeNoiseTexture(
+                hexStr,
+                accentHex,
+                isGrass ? 8 : 3,
+                isGrass ? 8 : 3,
+                isMetal
+            );
+
+            return new THREE.MeshStandardMaterial({
+                map: map,
+                bumpMap: map,
+                bumpScale: isGrass ? 0.04 : (isMetal ? 0.025 : 0.03),
+                roughness: isGrass ? 0.88 : (isMetal ? 0.28 : 0.55),
+                metalness: isGrass ? 0.05 : (isMetal ? 0.75 : 0.25)
+            });
         }
 
         /* ---------------- FREE MULTI-PART PROCEDURAL BUILDER ---------------- */
@@ -1147,25 +1155,27 @@
             return mesh;
         }
 
-        function usePreset(text) {
-            document.getElementById('modelPrompt').value = text;
-            buildFromPrompt();
-        }
-
         function buildFromPrompt() {
             if (!currentGroup) return;
             clearCurrentMesh();
-            document.getElementById('downloadGlbLink').classList.remove('visible');
+            document.getElementById('aiResultImg').classList.remove('visible');
+            document.getElementById('downloadImgLink').classList.remove('visible');
+            document.getElementById('viewerHint').textContent = 'Drag to rotate 360°';
 
             const raw = document.getElementById('modelPrompt').value.trim().toLowerCase();
             const mainColor = detectColor(raw);
             const isTall = raw.includes('tall') || raw.includes('big') || raw.includes('large');
             const scaleY = isTall ? 1.35 : 1;
 
-            const primaryMat = new THREE.MeshStandardMaterial({ color: mainColor, roughness: 0.35, metalness: 0.35 });
-            const darkMat = new THREE.MeshStandardMaterial({ color: 0x1e293b, roughness: 0.55, metalness: 0.4 });
-            const visorMat = new THREE.MeshStandardMaterial({ color: 0x38bdf8, roughness: 0.2, metalness: 0.7 });
-            const fieldMat = new THREE.MeshStandardMaterial({ color: 0x15803d, roughness: 0.8 });
+            const useMetal = raw.includes('metal') || raw.includes('sci-fi') || raw.includes('mech') || raw.includes('robot') || raw.includes('car') || raw.includes('sword');
+            const primaryMat = createRealisticMaterial(mainColor, useMetal, false);
+            const darkMat = createRealisticMaterial(0x1e293b, true, false);
+            const visorMat = new THREE.MeshStandardMaterial({
+                color: 0x38bdf8,
+                roughness: 0.12,
+                metalness: 0.85
+            });
+            const fieldMat = createRealisticMaterial(0x166534, false, true);
 
             if (raw.includes('helmet') || raw.includes('head')) {
                 currentModelName = 'helmet';
@@ -1224,20 +1234,58 @@
                 addPart(new THREE.BoxGeometry(0.24, 1.52 * scaleY, 1.62), primaryMat, 0, 0.75 * scaleY, 0);
             }
 
-            document.getElementById('modelStatus').textContent = 'Fast Shape: ' + currentModelName.toUpperCase();
+            document.getElementById('modelStatus').textContent = 'Fast 3D (PBR): ' + currentModelName.toUpperCase();
         }
 
-        function downloadOBJ() {
-            if (!currentGroup) return;
-            currentGroup.updateMatrixWorld(true);
+        function triggerBlobDownload(blob, filename) {
+            const url = URL.createObjectURL(blob);
+            const link = document.createElement('a');
+            link.href = url;
+            link.download = filename;
+            document.body.appendChild(link);
+            link.click();
+            document.body.removeChild(link);
+            setTimeout(() => URL.revokeObjectURL(url), 1000);
+        }
 
+        function exportGLTFOrGLB(asBinary) {
+            const statusEl = document.getElementById('modelStatus');
+            if (!window.THREE || !THREE.GLTFExporter || !currentGroup) {
+                statusEl.textContent = 'GLTFExporter not ready yet.';
+                return;
+            }
+            currentGroup.updateMatrixWorld(true);
+            statusEl.textContent = `Exporting .${asBinary ? 'GLB' : 'GLTF'}...`;
+
+            const exporter = new THREE.GLTFExporter();
+            exporter.parse(
+                currentGroup,
+                (result) => {
+                    if (asBinary) {
+                        const blob = new Blob([result], { type: 'model/gltf-binary' });
+                        triggerBlobDownload(blob, `obsidian-${currentModelName}.glb`);
+                    } else {
+                        const jsonStr = JSON.stringify(result, null, 2);
+                        const blob = new Blob([jsonStr], { type: 'model/gltf+json' });
+                        triggerBlobDownload(blob, `obsidian-${currentModelName}.gltf`);
+                    }
+                    statusEl.textContent = `Exported .${asBinary ? 'GLB' : 'GLTF'}!`;
+                },
+                (err) => {
+                    statusEl.textContent = 'GLTF export error: ' + (err?.message || err);
+                },
+                { binary: asBinary }
+            );
+        }
+
+        function exportOBJString() {
+            currentGroup.updateMatrixWorld(true);
             let objLines = ['# Obsidian Field 3D Studio Export', 'o ' + currentModelName];
             let vertexOffset = 1;
 
             currentGroup.traverse((child) => {
                 if (!child.isMesh || !child.geometry) return;
-                const geom = child.geometry;
-                const pos = geom.attributes.position;
+                const pos = child.geometry.attributes.position;
                 if (!pos) return;
 
                 const v = new THREE.Vector3();
@@ -1246,35 +1294,83 @@
                     objLines.push(`v ${v.x.toFixed(4)} ${v.y.toFixed(4)} ${v.z.toFixed(4)}`);
                 }
 
-                const index = geom.index;
+                const index = child.geometry.index;
                 if (index) {
                     for (let i = 0; i < index.count; i += 3) {
-                        const a = index.getX(i) + vertexOffset;
-                        const b = index.getX(i + 1) + vertexOffset;
-                        const c = index.getX(i + 2) + vertexOffset;
-                        objLines.push(`f ${a} ${b} ${c}`);
+                        objLines.push(`f ${index.getX(i) + vertexOffset} ${index.getX(i + 1) + vertexOffset} ${index.getX(i + 2) + vertexOffset}`);
                     }
                 } else {
                     for (let i = 0; i < pos.count; i += 3) {
-                        const a = i + vertexOffset;
-                        const b = i + 1 + vertexOffset;
-                        const c = i + 2 + vertexOffset;
-                        objLines.push(`f ${a} ${b} ${c}`);
+                        objLines.push(`f ${i + vertexOffset} ${i + 1 + vertexOffset} ${i + 2 + vertexOffset}`);
                     }
                 }
 
                 vertexOffset += pos.count;
             });
 
-            const blob = new Blob([objLines.join('\n')], { type: 'text/plain' });
-            const url = URL.createObjectURL(blob);
-            const link = document.createElement('a');
-            link.href = url;
-            link.download = `obsidian-${currentModelName}.obj`;
-            document.body.appendChild(link);
-            link.click();
-            document.body.removeChild(link);
-            URL.revokeObjectURL(url);
+            return objLines.join('\n');
+        }
+
+        function exportSTLString() {
+            currentGroup.updateMatrixWorld(true);
+            let stlLines = [`solid obsidian_${currentModelName}`];
+            const vA = new THREE.Vector3(), vB = new THREE.Vector3(), vC = new THREE.Vector3();
+            const cb = new THREE.Vector3(), ab = new THREE.Vector3();
+
+            function pushTriangle(a, b, c) {
+                cb.subVectors(c, b);
+                ab.subVectors(a, b);
+                cb.cross(ab).normalize();
+                stlLines.push(`  facet normal ${cb.x.toFixed(5)} ${cb.y.toFixed(5)} ${cb.z.toFixed(5)}`);
+                stlLines.push('    outer loop');
+                stlLines.push(`      vertex ${a.x.toFixed(5)} ${a.y.toFixed(5)} ${a.z.toFixed(5)}`);
+                stlLines.push(`      vertex ${b.x.toFixed(5)} ${b.y.toFixed(5)} ${b.z.toFixed(5)}`);
+                stlLines.push(`      vertex ${c.x.toFixed(5)} ${c.y.toFixed(5)} ${c.z.toFixed(5)}`);
+                stlLines.push('    endloop');
+                stlLines.push('  endfacet');
+            }
+
+            currentGroup.traverse((child) => {
+                if (!child.isMesh || !child.geometry) return;
+                const pos = child.geometry.attributes.position;
+                if (!pos) return;
+                const index = child.geometry.index;
+
+                if (index) {
+                    for (let i = 0; i < index.count; i += 3) {
+                        vA.fromBufferAttribute(pos, index.getX(i)).applyMatrix4(child.matrixWorld);
+                        vB.fromBufferAttribute(pos, index.getX(i + 1)).applyMatrix4(child.matrixWorld);
+                        vC.fromBufferAttribute(pos, index.getX(i + 2)).applyMatrix4(child.matrixWorld);
+                        pushTriangle(vA, vB, vC);
+                    }
+                } else {
+                    for (let i = 0; i < pos.count; i += 3) {
+                        vA.fromBufferAttribute(pos, i).applyMatrix4(child.matrixWorld);
+                        vB.fromBufferAttribute(pos, i + 1).applyMatrix4(child.matrixWorld);
+                        vC.fromBufferAttribute(pos, i + 2).applyMatrix4(child.matrixWorld);
+                        pushTriangle(vA, vB, vC);
+                    }
+                }
+            });
+
+            stlLines.push(`endsolid obsidian_${currentModelName}`);
+            return stlLines.join('\n');
+        }
+
+        function download3DModel() {
+            if (!currentGroup) return;
+            const fmt = document.getElementById('meshFormatSelect').value;
+            if (fmt === 'glb') {
+                exportGLTFOrGLB(true);
+                return;
+            }
+            if (fmt === 'gltf') {
+                exportGLTFOrGLB(false);
+                return;
+            }
+            const content = fmt === 'stl' ? exportSTLString() : exportOBJString();
+            const blob = new Blob([content], { type: 'text/plain' });
+            triggerBlobDownload(blob, `obsidian-${currentModelName}.${fmt}`);
         }
     </script>
 
