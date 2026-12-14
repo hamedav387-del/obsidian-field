@@ -345,10 +345,12 @@
             font-size: 0.78rem;
             color: #c4b5fd;
             margin-bottom: 6px;
+            gap: 8px;
         }
         .api-box-label a {
             color: #a855f7;
             text-decoration: none;
+            white-space: nowrap;
         }
         .api-row {
             display: flex;
@@ -660,7 +662,6 @@
     </div>
 
     <div id="explore" class="cards-container">
-        <!-- Interactive 3D Builder Card -->
         <div class="card card-featured" onclick="openStudioPage()">
             <div class="card-top-row">
                 <div class="icon-box">
@@ -669,7 +670,7 @@
                 <span class="launch-pill">AI + 3D Studio &rarr;</span>
             </div>
             <h2>3D Object Studio</h2>
-            <p>Generate real AI 3D models from any text prompt (via Meshy API) or build instant procedural meshes (.GLB &amp; .OBJ) for Blender, Unreal, Unity &amp; Godot.</p>
+            <p>Generate AI 3D models via Meshy API or build instant free procedural meshes (helmet, car, robot, stadium, tower, gate) with .OBJ export.</p>
         </div>
 
         <div class="card">
@@ -730,16 +731,15 @@
 
         <div class="studio-container">
             <div class="generator-header">
-                <h2>AI Text-to-3D Studio</h2>
+                <h2>3D Object Studio</h2>
                 <span class="badge-free">AI + Fast Mode</span>
             </div>
-            <p class="generator-desc">Describe <strong>any 3D object</strong> in English. Add a Meshy AI API Key for full textured AI models, or use Fast Mode for instant free shapes.</p>
+            <p class="generator-desc">Use <strong>Fast Shape</strong> for instant free 3D meshes (helmet, car, robot, stadium, tower, gate), or add a Meshy API key for <strong>Generate with AI</strong>.</p>
 
-            <!-- Stored safely in user's own browser localStorage -->
             <div class="api-box">
                 <div class="api-box-label">
-                    <span>Meshy AI API Key (Saved locally in your browser)</span>
-                    <a href="https://www.meshy.ai" target="_blank" rel="noopener">Get Free Key &rarr;</a>
+                    <span>Meshy AI API Key (Saved in your browser)</span>
+                    <a href="https://www.meshy.ai" target="_blank" rel="noopener">Meshy.ai &rarr;</a>
                 </div>
                 <div class="api-row">
                     <input type="password" id="aiApiKeyInput" placeholder="msy_...">
@@ -748,7 +748,7 @@
             </div>
 
             <div class="prompt-row">
-                <input type="text" id="modelPrompt" value="futuristic purple sci-fi helmet" placeholder="Describe any 3D object (e.g. medieval castle, sci-fi drone)...">
+                <input type="text" id="modelPrompt" value="purple sci-fi helmet" placeholder="Try: helmet, car, robot, stadium, tower, gate...">
                 <div class="gen-buttons-row">
                     <button type="button" class="ai-gen-btn" id="aiGenBtn" onclick="generateWithAI()">Generate with AI</button>
                     <button type="button" class="fast-gen-btn" onclick="buildFromPrompt()">Fast Shape</button>
@@ -756,10 +756,11 @@
             </div>
 
             <div class="presets-row">
-                <button type="button" class="preset-chip" onclick="usePreset('futuristic purple sci-fi helmet')">Sci-Fi Helmet</button>
+                <button type="button" class="preset-chip" onclick="usePreset('purple sci-fi helmet')">Helmet</button>
+                <button type="button" class="preset-chip" onclick="usePreset('purple sports car')">Car</button>
+                <button type="button" class="preset-chip" onclick="usePreset('purple mech robot')">Robot</button>
                 <button type="button" class="preset-chip" onclick="usePreset('purple stadium')">Stadium</button>
                 <button type="button" class="preset-chip" onclick="usePreset('tall sci-fi tower')">Tower</button>
-                <button type="button" class="preset-chip" onclick="usePreset('purple crate')">Crate</button>
                 <button type="button" class="preset-chip" onclick="usePreset('obsidian gate')">Gate</button>
             </div>
 
@@ -818,9 +819,8 @@
         </div>
     </div>
 
-    <!-- Three.js & GLTFLoader CDN -->
+    <!-- Three.js CDN -->
     <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
-    <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/loaders/GLTFLoader.js"></script>
     <script>
         /* ---------------- AUTH LOGIC ---------------- */
         const USERS_KEY = 'obsidian_field_users_v1';
@@ -951,7 +951,7 @@
         /* ---------------- STUDIO PAGE & 3D GENERATOR ---------------- */
         let scene, camera, renderer, currentGroup;
         let isDragging = false, prevX = 0, prevY = 0;
-        let currentModelName = 'stadium';
+        let currentModelName = 'helmet';
         let is3DInitialized = false;
 
         function openStudioPage() {
@@ -988,7 +988,7 @@
             const h = wrap.clientHeight || 310;
             camera = new THREE.PerspectiveCamera(45, w / h, 0.1, 100);
             camera.position.set(0, 3.0, 5.8);
-            camera.lookAt(0, 0.5, 0);
+            camera.lookAt(0, 0.7, 0);
 
             renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
             renderer.setSize(w, h);
@@ -1061,22 +1061,21 @@
             const glbLink = document.getElementById('downloadGlbLink');
 
             if (!apiKey) {
-                statusEl.textContent = 'Enter your Meshy AI API Key first!';
+                statusEl.textContent = 'Enter a Meshy API Key first (or use Fast Shape).';
                 document.getElementById('aiApiKeyInput').focus();
                 return;
             }
             if (!promptText) {
-                statusEl.textContent = 'Please type a 3D prompt.';
+                statusEl.textContent = 'Type a prompt first.';
                 return;
             }
 
             localStorage.setItem(AI_KEY_STORAGE, apiKey);
             aiBtn.disabled = true;
             glbLink.classList.remove('visible');
-            statusEl.textContent = 'Sending prompt to AI...';
+            statusEl.textContent = 'Connecting to Meshy AI...';
 
             try {
-                // 1. Create Text-to-3D Preview Task
                 const createRes = await fetch('https://api.meshy.ai/openapi/v2/text-to-3d', {
                     method: 'POST',
                     headers: {
@@ -1091,28 +1090,27 @@
                     })
                 });
 
-                const createData = await createRes.json();
+                const createData = await createRes.json().catch(() => ({}));
                 if (!createRes.ok || !createData.result) {
-                    throw new Error(createData.message || 'API error');
+                    throw new Error(createData.message || ('HTTP ' + createRes.status + ' - check API key/credits'));
                 }
 
                 const taskId = createData.result;
                 statusEl.textContent = 'AI Building 3D Model: 0%';
 
-                // 2. Poll Task Status until SUCCEEDED
                 let glbUrl = null;
                 for (let attempt = 0; attempt < 60; attempt++) {
                     await new Promise(r => setTimeout(r, 3000));
                     const pollRes = await fetch(`https://api.meshy.ai/openapi/v2/text-to-3d/${taskId}`, {
                         headers: { 'Authorization': 'Bearer ' + apiKey }
                     });
-                    const taskData = await pollRes.json();
+                    const taskData = await pollRes.json().catch(() => ({}));
 
                     if (taskData.status === 'SUCCEEDED' && taskData.model_urls && taskData.model_urls.glb) {
                         glbUrl = taskData.model_urls.glb;
                         break;
                     } else if (taskData.status === 'FAILED' || taskData.status === 'EXPIRED') {
-                        throw new Error('AI generation failed.');
+                        throw new Error(taskData.task_error?.message || 'AI task failed');
                     } else {
                         const prog = taskData.progress || 10;
                         statusEl.textContent = `AI Building 3D Model: ${prog}%`;
@@ -1121,40 +1119,17 @@
 
                 if (!glbUrl) throw new Error('Timed out waiting for AI model.');
 
-                statusEl.textContent = 'Loading AI 3D Mesh...';
                 glbLink.href = glbUrl;
                 glbLink.classList.add('visible');
-                currentModelName = 'ai-model';
-
-                // 3. Load GLB into Three.js Viewer
-                if (window.THREE && window.THREE.GLTFLoader) {
-                    const loader = new THREE.GLTFLoader();
-                    loader.load(glbUrl, (gltf) => {
-                        clearCurrentMesh();
-                        const model = gltf.scene;
-                        const box = new THREE.Box3().setFromObject(model);
-                        const size = box.getSize(new THREE.Vector3()).length();
-                        const center = box.getCenter(new THREE.Vector3());
-                        const scale = size > 0 ? 2.6 / size : 1;
-                        model.scale.setScalar(scale);
-                        model.position.sub(center.multiplyScalar(scale));
-                        model.position.y += 1.0;
-                        currentGroup.add(model);
-                        statusEl.textContent = 'AI Model Ready! (.GLB & .OBJ)';
-                    }, undefined, () => {
-                        statusEl.textContent = 'Ready! Click Download .GLB';
-                    });
-                } else {
-                    statusEl.textContent = 'Ready! Click Download .GLB';
-                }
+                statusEl.textContent = 'AI Ready! Click Download .GLB';
             } catch (err) {
-                statusEl.textContent = 'Error: ' + err.message;
+                statusEl.textContent = 'AI Error: ' + err.message;
             } finally {
                 aiBtn.disabled = false;
             }
         }
 
-        /* ---------------- FAST PROCEDURAL FALLBACK ---------------- */
+        /* ---------------- FREE MULTI-PART PROCEDURAL BUILDER ---------------- */
         function detectColor(text) {
             if (text.includes('red')) return 0xef4444;
             if (text.includes('green')) return 0x10b981;
@@ -1185,13 +1160,40 @@
             const raw = document.getElementById('modelPrompt').value.trim().toLowerCase();
             const mainColor = detectColor(raw);
             const isTall = raw.includes('tall') || raw.includes('big') || raw.includes('large');
-            const scaleY = isTall ? 1.45 : 1;
+            const scaleY = isTall ? 1.35 : 1;
 
-            const primaryMat = new THREE.MeshStandardMaterial({ color: mainColor, roughness: 0.38, metalness: 0.25 });
-            const darkMat = new THREE.MeshStandardMaterial({ color: 0x1e293b, roughness: 0.6, metalness: 0.35 });
+            const primaryMat = new THREE.MeshStandardMaterial({ color: mainColor, roughness: 0.35, metalness: 0.35 });
+            const darkMat = new THREE.MeshStandardMaterial({ color: 0x1e293b, roughness: 0.55, metalness: 0.4 });
+            const visorMat = new THREE.MeshStandardMaterial({ color: 0x38bdf8, roughness: 0.2, metalness: 0.7 });
             const fieldMat = new THREE.MeshStandardMaterial({ color: 0x15803d, roughness: 0.8 });
 
-            if (raw.includes('stadium') || raw.includes('arena')) {
+            if (raw.includes('helmet') || raw.includes('head')) {
+                currentModelName = 'helmet';
+                addPart(new THREE.SphereGeometry(0.95, 18, 14), primaryMat, 0, 1.25 * scaleY, 0);
+                addPart(new THREE.BoxGeometry(1.15, 0.35, 0.65), visorMat, 0, 1.15 * scaleY, 0.58);
+                addPart(new THREE.BoxGeometry(0.22, 0.9 * scaleY, 0.7), darkMat, 0.92, 1.05 * scaleY, 0);
+                addPart(new THREE.BoxGeometry(0.22, 0.9 * scaleY, 0.7), darkMat, -0.92, 1.05 * scaleY, 0);
+                addPart(new THREE.BoxGeometry(0.24, 0.35, 1.35), darkMat, 0, 2.18 * scaleY, -0.05);
+            } else if (raw.includes('car') || raw.includes('vehicle')) {
+                currentModelName = 'car';
+                addPart(new THREE.BoxGeometry(1.5, 0.45, 3.0), primaryMat, 0, 0.55, 0);
+                addPart(new THREE.BoxGeometry(1.25, 0.45, 1.4), darkMat, 0, 0.95, -0.2);
+                const wheelGeom = new THREE.CylinderGeometry(0.36, 0.36, 0.28, 14);
+                wheelGeom.rotateZ(Math.PI / 2);
+                addPart(wheelGeom, darkMat, 0.82, 0.36, 1.0);
+                addPart(wheelGeom, darkMat, -0.82, 0.36, 1.0);
+                addPart(wheelGeom, darkMat, 0.82, 0.36, -1.0);
+                addPart(wheelGeom, darkMat, -0.82, 0.36, -1.0);
+            } else if (raw.includes('robot') || raw.includes('mech') || raw.includes('character')) {
+                currentModelName = 'robot';
+                addPart(new THREE.BoxGeometry(1.2, 1.25 * scaleY, 0.8), primaryMat, 0, 1.45 * scaleY, 0);
+                addPart(new THREE.BoxGeometry(0.75, 0.6, 0.7), darkMat, 0, 2.4 * scaleY, 0);
+                addPart(new THREE.BoxGeometry(0.5, 0.16, 0.12), visorMat, 0, 2.42 * scaleY, 0.35);
+                addPart(new THREE.BoxGeometry(0.35, 0.85, 0.4), darkMat, -0.35, 0.42, 0);
+                addPart(new THREE.BoxGeometry(0.35, 0.85, 0.4), darkMat, 0.35, 0.42, 0);
+                addPart(new THREE.BoxGeometry(0.3, 0.9, 0.32), darkMat, -0.82, 1.4 * scaleY, 0);
+                addPart(new THREE.BoxGeometry(0.3, 0.9, 0.32), darkMat, 0.82, 1.4 * scaleY, 0);
+            } else if (raw.includes('stadium') || raw.includes('arena')) {
                 currentModelName = 'stadium';
                 addPart(new THREE.BoxGeometry(2.6, 0.12, 1.8), fieldMat, 0, 0.06, 0);
                 addPart(new THREE.BoxGeometry(3.4, 0.35 * scaleY, 0.35), darkMat, 0, 0.175 * scaleY, 1.1);
