@@ -1738,3 +1738,75 @@
 
 </body>
 </html>
+<!-- Obsidian Field Tactical Shooter Add-on (Paste right before </body>) -->
+<script>
+(function () {
+    const waitReady = setInterval(() => {
+        if (typeof buildProcedural3D === 'function' && typeof currentGroup !== 'undefined' && currentGroup && typeof addPart === 'function' && typeof createPBRMaterial === 'function') {
+            clearInterval(waitReady);
+
+            const origBuild = buildProcedural3D;
+            buildProcedural3D = function (mutate = false) {
+                origBuild(mutate);
+
+                const promptEl = document.getElementById('modelPrompt');
+                const raw = (promptEl ? promptEl.value : '').toLowerCase();
+                const isTactical = ['tactical', 'soldier', 'operator', 'shooter', 'military', 'battlefield'].some(k => raw.includes(k));
+                if (!isTactical) return;
+
+                while (currentGroup.children.length > 0) {
+                    currentGroup.remove(currentGroup.children[0]);
+                }
+
+                const sY = (raw.includes('tall') || raw.includes('long') ? 1.25 : 1) * (raw.includes('giant') || raw.includes('huge') ? 1.15 : 1);
+                const sX = (raw.includes('wide') || raw.includes('heavy') ? 1.25 : 1) * (raw.includes('giant') || raw.includes('huge') ? 1.15 : 1);
+                const yOffset = raw.includes('float') ? 0.5 : 0;
+
+                const skinMat = createPBRMaterial(0xd99b6c, 'skin');
+                const clothMat = createPBRMaterial(raw.includes('black') || raw.includes('night') ? 0x1e293b : 0x4d5d38, 'fabric');
+                const gearMat = createPBRMaterial(raw.includes('black') || raw.includes('night') ? 0x27272a : 0x57534e, 'obsidian');
+                const darkMat = createPBRMaterial(0x111827, 'leather');
+                const accentMat = createPBRMaterial(raw.includes('purple') ? 0xa855f7 : 0x38bdf8, 'neon');
+                const eyeMat = createPBRMaterial(0x10b981, 'eye');
+                const hairMat = createPBRMaterial(0x1f2937, 'hair');
+
+                for (const side of [-1, 1]) {
+                    addPart(new THREE.BoxGeometry(0.32 * sX, 0.92 * sY, 0.36), clothMat, side * 0.26 * sX, 0.46 * sY + yOffset, 0);
+                    addPart(new THREE.BoxGeometry(0.36 * sX, 0.18, 0.42), darkMat, side * 0.26 * sX, 0.48 * sY + yOffset, 0.02);
+                }
+
+                addPart(new THREE.BoxGeometry(1.06 * sX, 1.12 * sY, 0.62), clothMat, 0, 1.48 * sY + yOffset, 0);
+                addPart(new THREE.BoxGeometry(1.16 * sX, 0.82 * sY, 0.74), gearMat, 0, 1.56 * sY + yOffset, 0.02);
+                for (const px of [-0.36, -0.12, 0.12, 0.36]) {
+                    addPart(new THREE.BoxGeometry(0.14, 0.28, 0.1), darkMat, px * sX, 1.36 * sY + yOffset, 0.4);
+                }
+
+                addPart(new THREE.BoxGeometry(0.27, 0.78 * sY, 0.29), clothMat, -0.72 * sX, 1.52 * sY + yOffset, 0.08, 0.25, 0, 0);
+                addPart(new THREE.BoxGeometry(0.27, 0.78 * sY, 0.29), clothMat, 0.72 * sX, 1.52 * sY + yOffset, 0.14, 0.45, 0, 0);
+                addPart(new THREE.BoxGeometry(0.25, 0.22, 0.26), darkMat, -0.68 * sX, 1.12 * sY + yOffset, 0.28);
+                addPart(new THREE.BoxGeometry(0.25, 0.22, 0.26), darkMat, 0.58 * sX, 1.18 * sY + yOffset, 0.42);
+
+                addPart(new THREE.BoxGeometry(0.14, 0.22, 1.35), darkMat, 0.12 * sX, 1.26 * sY + yOffset, 0.72, 0.12, 0, 0);
+                addPart(new THREE.BoxGeometry(0.1, 0.26, 0.16), gearMat, 0.12 * sX, 1.08 * sY + yOffset, 0.85, 0.35, 0, 0);
+                addPart(new THREE.CylinderGeometry(0.035, 0.035, 0.68, 10), gearMat, 0.12 * sX, 1.32 * sY + yOffset, 1.38, Math.PI / 2 + 0.12, 0, 0);
+
+                addPart(new THREE.SphereGeometry(0.45, 24, 20), skinMat, 0, 2.46 * sY + yOffset, 0);
+                addPart(new THREE.SphereGeometry(0.47, 18, 14), hairMat, 0, 2.52 * sY + yOffset, -0.04);
+                addPart(new THREE.SphereGeometry(0.085, 16, 14), eyeMat, -0.16, 2.48 * sY + yOffset, 0.39, 0, -Math.PI / 2, 0);
+                addPart(new THREE.SphereGeometry(0.085, 16, 14), eyeMat, 0.16, 2.48 * sY + yOffset, 0.39, 0, -Math.PI / 2, 0);
+
+                addPart(new THREE.SphereGeometry(0.54, 24, 16, 0, Math.PI * 2, 0, Math.PI * 0.58), gearMat, 0, 2.58 * sY + yOffset, 0);
+                addPart(new THREE.BoxGeometry(0.18, 0.16, 0.14), darkMat, 0, 2.74 * sY + yOffset, 0.48, -0.25, 0, 0);
+                addPart(new THREE.BoxGeometry(0.16, 0.24, 0.22), darkMat, -0.52 * sX, 2.46 * sY + yOffset, 0);
+                addPart(new THREE.BoxGeometry(0.16, 0.24, 0.22), darkMat, 0.52 * sX, 2.46 * sY + yOffset, 0);
+                addPart(new THREE.BoxGeometry(0.04, 0.04, 0.36), darkMat, -0.34, 2.34 * sY + yOffset, 0.36, 0, -0.55, 0);
+                addPart(new THREE.SphereGeometry(0.05, 10, 10), accentMat, -0.18, 2.32 * sY + yOffset, 0.48);
+
+                currentModelName = 'tactical_shooter';
+                const statusEl = document.getElementById('modelStatus');
+                if (statusEl) statusEl.textContent = 'Built: TACTICAL_SHOOTER (PBR)';
+            };
+        }
+    }, 150);
+})();
+</script>
