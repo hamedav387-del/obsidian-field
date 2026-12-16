@@ -1810,3 +1810,340 @@
     }, 150);
 })();
 </script>
+<!-- Obsidian Field Combined Tactical Sculpt & Realistic PBR Add-on (Paste right before </body>) -->
+<script>
+(function () {
+    const waitCombinedReady = setInterval(() => {
+        if (
+            typeof createPBRMaterial === 'function' &&
+            typeof buildProcedural3D === 'function' &&
+            typeof currentGroup !== 'undefined' &&
+            currentGroup
+        ) {
+            clearInterval(waitCombinedReady);
+
+            // ۱. مولد تکسچرهای واقعی‌تر (Camo، تاروپود پارچه، پوست و چرم + Roughness Map)
+            function createAdvancedPBRMaps(hexColor, type) {
+                const size = 512;
+                const colorCanvas = document.createElement('canvas');
+                const roughCanvas = document.createElement('canvas');
+                colorCanvas.width = roughCanvas.width = size;
+                colorCanvas.height = roughCanvas.height = size;
+
+                const cCtx = colorCanvas.getContext('2d');
+                const rCtx = roughCanvas.getContext('2d');
+
+                const base = new THREE.Color(hexColor);
+                const rBase = Math.round(base.r * 255);
+                const gBase = Math.round(base.g * 255);
+                const bBase = Math.round(base.b * 255);
+
+                cCtx.fillStyle = `rgb(${rBase},${gBase},${bBase})`;
+                cCtx.fillRect(0, 0, size, size);
+
+                const defaultRoughVal =
+                    type === 'fabric' ? 225 :
+                    type === 'skin' ? 165 :
+                    type === 'leather' ? 125 :
+                    type === 'obsidian' ? 65 :
+                    type === 'metal' ? 75 : 140;
+
+                rCtx.fillStyle = `rgb(${defaultRoughVal},${defaultRoughVal},${defaultRoughVal})`;
+                rCtx.fillRect(0, 0, size, size);
+
+                if (type === 'fabric' || type === 'obsidian') {
+                    const camoTones = [
+                        `rgba(${Math.max(0, rBase - 38)}, ${Math.max(0, gBase - 34)}, ${Math.max(0, bBase - 30)}, 0.48)`,
+                        `rgba(${Math.min(255, rBase + 34)}, ${Math.min(255, gBase + 30)}, ${Math.min(255, bBase + 22)}, 0.36)`,
+                        `rgba(25, 28, 24, 0.32)`
+                    ];
+                    for (let i = 0; i < 42; i++) {
+                        const cx = ((i * 97) % size);
+                        const cy = ((i * 151) % size);
+                        const rad = 28 + ((i * 19) % 52);
+                        cCtx.fillStyle = camoTones[i % camoTones.length];
+                        cCtx.beginPath();
+                        cCtx.ellipse(cx, cy, rad * 1.35, rad * 0.75, (i % 7) * 0.4, 0, Math.PI * 2);
+                        cCtx.fill();
+
+                        const rv = defaultRoughVal + ((i % 2 === 0) ? 18 : -16);
+                        rCtx.fillStyle = `rgba(${rv},${rv},${rv},0.35)`;
+                        rCtx.beginPath();
+                        rCtx.ellipse(cx, cy, rad * 1.2, rad * 0.7, (i % 7) * 0.4, 0, Math.PI * 2);
+                        rCtx.fill();
+                    }
+
+                    cCtx.strokeStyle = 'rgba(0,0,0,0.16)';
+                    cCtx.lineWidth = 1;
+                    rCtx.strokeStyle = 'rgba(245,245,245,0.25)';
+                    rCtx.lineWidth = 1;
+                    for (let p = 0; p < size; p += 8) {
+                        cCtx.beginPath(); cCtx.moveTo(p, 0); cCtx.lineTo(p, size); cCtx.stroke();
+                        cCtx.beginPath(); cCtx.moveTo(0, p); cCtx.lineTo(size, p); cCtx.stroke();
+                        rCtx.beginPath(); rCtx.moveTo(p, 0); rCtx.lineTo(p, size); rCtx.stroke();
+                    }
+                } else if (type === 'skin') {
+                    for (let i = 0; i < 6500; i++) {
+                        const xSeed = Math.sin(i * 12.9898) * 43758.5453;
+                        const fx = (xSeed - Math.floor(xSeed)) * size;
+                        const ySeed = Math.sin(i * 78.233) * 43758.5453;
+                        const fy = (ySeed - Math.floor(ySeed)) * size;
+                        cCtx.fillStyle = i % 4 === 0 ? 'rgba(153, 27, 27, 0.06)' : 'rgba(255, 237, 213, 0.06)';
+                        cCtx.fillRect(fx, fy, 2, 2);
+
+                        const poreR = i % 3 === 0 ? 190 : 145;
+                        rCtx.fillStyle = `rgba(${poreR},${poreR},${poreR},0.22)`;
+                        rCtx.fillRect(fx, fy, 1.5, 1.5);
+                    }
+                } else if (type === 'leather') {
+                    for (let i = 0; i < 5500; i++) {
+                        const xSeed = Math.sin(i * 19.19) * 43758.5453;
+                        const fx = (xSeed - Math.floor(xSeed)) * size;
+                        const ySeed = Math.sin(i * 47.71) * 43758.5453;
+                        const fy = (ySeed - Math.floor(ySeed)) * size;
+                        cCtx.fillStyle = i % 2 === 0 ? 'rgba(255,255,255,0.06)' : 'rgba(0,0,0,0.14)';
+                        cCtx.beginPath();
+                        cCtx.arc(fx, fy, 1.4, 0, Math.PI * 2);
+                        cCtx.fill();
+                    }
+                }
+
+                const map = new THREE.CanvasTexture(colorCanvas);
+                const roughnessMap = new THREE.CanvasTexture(roughCanvas);
+                const repeatCount = type === 'fabric' || type === 'obsidian' ? 3 : 4;
+
+                [map, roughnessMap].forEach(tex => {
+                    tex.wrapS = THREE.RepeatWrapping;
+                    tex.wrapT = THREE.RepeatWrapping;
+                    tex.repeat.set(repeatCount, repeatCount);
+                    tex.anisotropy = 4;
+                });
+
+                return { map, roughnessMap };
+            }
+
+            const origMatFn = createPBRMaterial;
+            createPBRMaterial = function (colorHex, surfaceType = 'metal') {
+                const mat = origMatFn(colorHex, surfaceType);
+                if (['fabric', 'skin', 'leather', 'obsidian', 'metal'].includes(surfaceType)) {
+                    const { map, roughnessMap } = createAdvancedPBRMaps(colorHex, surfaceType);
+                    mat.map = map;
+                    mat.bumpMap = map;
+                    mat.roughnessMap = roughnessMap;
+                    mat.roughness = 1.0;
+                    mat.bumpScale =
+                        surfaceType === 'fabric' ? 0.045 :
+                        surfaceType === 'leather' ? 0.038 :
+                        surfaceType === 'obsidian' ? 0.032 :
+                        surfaceType === 'skin' ? 0.018 : 0.028;
+                    mat.needsUpdate = true;
+                }
+                return mat;
+            };
+
+            // ۲. هندسه آناتومیک و مجسمه‌سازی‌شده کاراکتر تاکتیکی
+            function createOrganicLimb(profilePoints, segments = 24) {
+                const pts = profilePoints.map(p => new THREE.Vector2(p[0], p[1]));
+                const geom = new THREE.LatheGeometry(pts, segments);
+                geom.computeVertexNormals();
+                return geom;
+            }
+
+            function createSculptedHead() {
+                const geom = new THREE.SphereGeometry(0.42, 36, 32);
+                const pos = geom.attributes.position;
+                for (let i = 0; i < pos.count; i++) {
+                    let x = pos.getX(i);
+                    let y = pos.getY(i);
+                    let z = pos.getZ(i);
+
+                    y *= 1.18;
+                    if (y < 0) {
+                        const jawFactor = 1.0 + y * 0.65;
+                        x *= Math.max(0.55, jawFactor);
+                        if (z > 0) z *= 0.92;
+                    }
+                    if (y > 0.02 && y < 0.16 && z > 0.25 && Math.abs(x) > 0.06 && Math.abs(x) < 0.24) {
+                        z -= 0.045;
+                    }
+                    if (y > -0.06 && y < 0.12 && z > 0.32 && Math.abs(x) < 0.055) {
+                        z += 0.065 * (1 - Math.abs(x) / 0.055);
+                    }
+                    if (y > -0.05 && y < 0.06 && z > 0.15 && Math.abs(x) > 0.18) {
+                        x += Math.sign(x) * 0.025;
+                    }
+                    pos.setXYZ(i, x, y, z);
+                }
+                geom.computeVertexNormals();
+                return geom;
+            }
+
+            function createTacticalHelmet() {
+                const geom = new THREE.SphereGeometry(0.49, 36, 28, 0, Math.PI * 2, 0, Math.PI * 0.62);
+                const pos = geom.attributes.position;
+                for (let i = 0; i < pos.count; i++) {
+                    let x = pos.getX(i);
+                    let y = pos.getY(i);
+                    let z = pos.getZ(i);
+
+                    z *= 1.12;
+                    if (Math.abs(x) > 0.34 && y < 0.06 && z > -0.15 && z < 0.18) {
+                        y += 0.11;
+                    }
+                    if (z > 0.38 && y < 0.08) {
+                        y += 0.04;
+                    }
+                    pos.setXYZ(i, x, y, z);
+                }
+                geom.computeVertexNormals();
+                return geom;
+            }
+
+            function createContouredVest() {
+                const shape = new THREE.Shape();
+                shape.moveTo(-0.34, -0.38);
+                shape.lineTo(0.34, -0.38);
+                shape.quadraticCurveTo(0.42, 0.0, 0.32, 0.34);
+                shape.lineTo(0.16, 0.42);
+                shape.quadraticCurveTo(0, 0.26, -0.16, 0.42);
+                shape.lineTo(-0.32, 0.34);
+                shape.quadraticCurveTo(-0.42, 0.0, -0.34, -0.38);
+
+                const geom = new THREE.ExtrudeGeometry(shape, {
+                    depth: 0.48,
+                    bevelEnabled: true,
+                    bevelSegments: 5,
+                    steps: 2,
+                    bevelSize: 0.055,
+                    bevelThickness: 0.06
+                });
+                geom.center();
+
+                const pos = geom.attributes.position;
+                for (let i = 0; i < pos.count; i++) {
+                    const x = pos.getX(i);
+                    const y = pos.getY(i);
+                    let z = pos.getZ(i);
+                    z -= (x * x) * 0.42;
+                    pos.setXYZ(i, x, y, z);
+                }
+                geom.computeVertexNormals();
+                return geom;
+            }
+
+            const origBuild = buildProcedural3D;
+            buildProcedural3D = function (mutate = false) {
+                origBuild(mutate);
+
+                const promptEl = document.getElementById('modelPrompt');
+                const raw = (promptEl ? promptEl.value : '').toLowerCase();
+                const isTactical = ['tactical', 'soldier', 'operator', 'shooter', 'military', 'battlefield'].some(k => raw.includes(k));
+                if (!isTactical) {
+                    if (currentGroup) {
+                        currentGroup.traverse(obj => {
+                            if (obj.isMesh && obj.material) obj.material.needsUpdate = true;
+                        });
+                    }
+                    return;
+                }
+
+                while (currentGroup.children.length > 0) {
+                    currentGroup.remove(currentGroup.children[0]);
+                }
+
+                const sY = (raw.includes('tall') || raw.includes('long') ? 1.18 : 1) * (raw.includes('giant') || raw.includes('huge') ? 1.12 : 1);
+                const sX = (raw.includes('wide') || raw.includes('heavy') ? 1.18 : 1) * (raw.includes('giant') || raw.includes('huge') ? 1.12 : 1);
+                const yOffset = raw.includes('float') ? 0.45 : 0;
+
+                const skinMat = createPBRMaterial(0xd69668, 'skin');
+                const clothMat = createPBRMaterial(raw.includes('black') || raw.includes('night') ? 0x1e293b : 0x455235, 'fabric');
+                const vestMat = createPBRMaterial(raw.includes('black') || raw.includes('night') ? 0x27272a : 0x6b6352, 'leather');
+                const helmetMat = createPBRMaterial(raw.includes('black') || raw.includes('night') ? 0x1f2937 : 0x525849, 'obsidian');
+                const darkMat = createPBRMaterial(0x111827, 'leather');
+                const metalMat = createPBRMaterial(0x334155, 'metal');
+                const eyeMat = createPBRMaterial(0x0f766e, 'eye');
+                const accentMat = createPBRMaterial(raw.includes('purple') ? 0xa855f7 : 0x38bdf8, 'neon');
+
+                function place(geom, mat, x, y, z, rx = 0, ry = 0, rz = 0, sx = 1, sy = 1, sz = 1) {
+                    const m = new THREE.Mesh(geom, mat);
+                    m.position.set(x, y, z);
+                    m.rotation.set(rx, ry, rz);
+                    m.scale.set(sx, sy, sz);
+                    m.castShadow = true;
+                    m.receiveShadow = true;
+                    currentGroup.add(m);
+                    return m;
+                }
+
+                const legGeom = createOrganicLimb([
+                    [0.01, 0.0], [0.15, 0.02], [0.16, 0.16], [0.13, 0.24],
+                    [0.16, 0.45], [0.14, 0.56], [0.19, 0.78], [0.22, 0.98], [0.01, 1.02]
+                ], 24);
+                for (const side of [-1, 1]) {
+                    place(legGeom, clothMat, side * 0.23 * sX, yOffset, 0, 0, 0, 0, sX, sY, 1.05);
+                    place(new THREE.SphereGeometry(0.155, 18, 14, 0, Math.PI, 0, Math.PI), darkMat, side * 0.23 * sX, 0.52 * sY + yOffset, 0.05, 0, 0, 0, sX, 1.1, 1.15);
+                    place(new THREE.SphereGeometry(0.14, 16, 12), darkMat, side * 0.23 * sX, 0.08 + yOffset, 0.12, 0, 0, 0, 1.0, 0.65, 1.55);
+                }
+
+                place(createOrganicLimb([
+                    [0.01, 0.0], [0.36, 0.04], [0.34, 0.25], [0.42, 0.65],
+                    [0.46, 0.92], [0.35, 1.12], [0.18, 1.18], [0.01, 1.2]
+                ], 28), clothMat, 0, 0.94 * sY + yOffset, 0, 0, 0, 0, 1.18 * sX, sY, 0.78);
+                place(new THREE.CylinderGeometry(0.14, 0.18, 0.26, 20), skinMat, 0, 2.16 * sY + yOffset, 0.02);
+                place(new THREE.CylinderGeometry(0.18, 0.21, 0.14, 20, 1, true), clothMat, 0, 2.08 * sY + yOffset, 0.02);
+
+                place(createContouredVest(), vestMat, 0, 1.56 * sY + yOffset, 0.02, 0, 0, 0, 1.12 * sX, 1.05 * sY, 1.02);
+                for (const px of [-0.24, -0.08, 0.08, 0.24]) {
+                    place(new THREE.CylinderGeometry(0.055, 0.055, 0.26, 12), darkMat, px * sX, 1.38 * sY + yOffset, 0.34, 0.08, 0, 0, 1.0, 1.0, 0.65);
+                }
+
+                const armGeom = createOrganicLimb([
+                    [0.01, 0.0], [0.10, 0.05], [0.12, 0.32], [0.11, 0.45],
+                    [0.15, 0.68], [0.17, 0.85], [0.01, 0.92]
+                ], 20);
+                place(armGeom, clothMat, -0.56 * sX, 1.98 * sY + yOffset, 0.04, -0.95, 0.35, -0.25, sX, sY, 1);
+                place(new THREE.SphereGeometry(0.11, 14, 12), darkMat, -0.18 * sX, 1.42 * sY + yOffset, 0.64, 0, 0, 0, 0.9, 0.85, 1.25);
+                place(armGeom, clothMat, 0.56 * sX, 1.98 * sY + yOffset, 0.04, -0.75, -0.25, 0.22, sX, sY, 1);
+                place(new THREE.SphereGeometry(0.11, 14, 12), darkMat, 0.22 * sX, 1.38 * sY + yOffset, 0.44, 0, 0, 0, 0.9, 0.85, 1.25);
+
+                const rifleGroup = new THREE.Group();
+                rifleGroup.position.set(0.05 * sX, 1.42 * sY + yOffset, 0.52);
+                rifleGroup.rotation.set(0.12, -0.22, 0.08);
+
+                const addRiflePart = (g, m, x, y, z, rx = 0, ry = 0, rz = 0) => {
+                    const mesh = new THREE.Mesh(g, m);
+                    mesh.position.set(x, y, z);
+                    mesh.rotation.set(rx, ry, rz);
+                    mesh.castShadow = true;
+                    rifleGroup.add(mesh);
+                };
+                addRiflePart(new THREE.CylinderGeometry(0.065, 0.075, 0.85, 16), metalMat, 0, 0, 0.1, Math.PI / 2, 0, 0);
+                addRiflePart(new THREE.CylinderGeometry(0.024, 0.028, 0.55, 14), darkMat, 0, 0.01, 0.72, Math.PI / 2, 0, 0);
+                addRiflePart(new THREE.CylinderGeometry(0.042, 0.042, 0.22, 16), metalMat, 0, 0.01, 0.98, Math.PI / 2, 0, 0);
+                addRiflePart(new THREE.CylinderGeometry(0.045, 0.045, 0.24, 16), darkMat, 0, 0.095, 0.08, Math.PI / 2, 0, 0);
+                addRiflePart(new THREE.CylinderGeometry(0.04, 0.045, 0.28, 12), vestMat, 0, -0.16, 0.18, 0.28, 0, 0);
+                addRiflePart(new THREE.CylinderGeometry(0.045, 0.075, 0.34, 14), darkMat, 0, -0.02, -0.45, Math.PI / 2, 0, 0);
+                currentGroup.add(rifleGroup);
+
+                place(createSculptedHead(), skinMat, 0, 2.52 * sY + yOffset, 0.03, 0, 0, 0, sX, sY, 1);
+                place(new THREE.SphereGeometry(0.068, 18, 16), eyeMat, -0.145, 2.56 * sY + yOffset, 0.36, 0, -Math.PI / 2, 0);
+                place(new THREE.SphereGeometry(0.068, 18, 16), eyeMat, 0.145, 2.56 * sY + yOffset, 0.36, 0, -Math.PI / 2, 0);
+
+                place(createTacticalHelmet(), helmetMat, 0, 2.61 * sY + yOffset, 0.0, -0.06, 0, 0, sX, sY, 1);
+                place(new THREE.CylinderGeometry(0.07, 0.08, 0.11, 14), metalMat, 0, 2.76 * sY + yOffset, 0.49, Math.PI / 2 - 0.2, 0, 0);
+                place(new THREE.CylinderGeometry(0.032, 0.032, 0.18, 12), darkMat, 0.47 * sX, 2.66 * sY + yOffset, 0.14, Math.PI / 2, 0, 0);
+
+                for (const side of [-1, 1]) {
+                    place(new THREE.SphereGeometry(0.125, 18, 16), darkMat, side * 0.46 * sX, 2.48 * sY + yOffset, -0.02, 0, 0, 0, 0.65, 1.15, 0.95);
+                }
+                place(new THREE.CylinderGeometry(0.014, 0.014, 0.34, 8), darkMat, -0.28 * sX, 2.35 * sY + yOffset, 0.28, Math.PI / 2, 0, -0.58);
+                place(new THREE.SphereGeometry(0.036, 12, 10), accentMat, -0.11 * sX, 2.33 * sY + yOffset, 0.43);
+
+                currentModelName = 'tactical_operator';
+                const statusEl = document.getElementById('modelStatus');
+                if (statusEl) statusEl.textContent = 'Built: TACTICAL_OPERATOR (Sculpt + PBR)';
+            };
+        }
+    }, 150);
+})();
+</script>
