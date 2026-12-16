@@ -2147,3 +2147,114 @@
     }, 150);
 })();
 </script>
+<!-- Obsidian Field Original Battlefield-Style Tactical Operator & Auto-Open -->
+<script>
+(function () {
+    const waitStudio = setInterval(() => {
+        if (
+            typeof openStudioPage === 'function' &&
+            typeof buildProcedural3D === 'function' &&
+            typeof currentGroup !== 'undefined' &&
+            currentGroup &&
+            typeof createPBRMaterial === 'function'
+        ) {
+            clearInterval(waitStudio);
+
+            function buildOriginalBFStyleOperator(rawPrompt) {
+                while (currentGroup.children.length > 0) {
+                    currentGroup.remove(currentGroup.children[0]);
+                }
+
+                const t = rawPrompt.toLowerCase();
+                const isNight = t.includes('night') || t.includes('black') || t.includes('dark') || t.includes('obsidian');
+                const isDesert = t.includes('sand') || t.includes('tan') || t.includes('desert');
+
+                // پالت رنگ اورجینالِ الهام‌گرفته از شوترهای مدرن (نه کپی مستقیم)
+                const baseCamoHex = isNight ? 0x262d38 : (isDesert ? 0x8c7654 : 0x4a573b);
+                const vestHex     = isNight ? 0x1c2129 : (isDesert ? 0x6b5a3e : 0x3b4232);
+                const helmetHex   = isNight ? 0x232933 : (isDesert ? 0x7a684a : 0x454f38);
+                const skinHex     = 0xc98a5e;
+
+                const camoMat   = createPBRMaterial(baseCamoHex, 'fabric');
+                const vestMat   = createPBRMaterial(vestHex, 'leather');
+                const helmetMat = createPBRMaterial(helmetHex, 'obsidian');
+                const gearDark  = createPBRMaterial(0x14181f, 'leather');
+                const gunMetal  = createPBRMaterial(0x2b303a, 'metal');
+                const skinMat   = createPBRMaterial(skinHex, 'skin');
+                const eyeMat    = createPBRMaterial(0x1e293b, 'eye');
+
+                function part(geom, mat, x, y, z, rx = 0, ry = 0, rz = 0, sx = 1, sy = 1, sz = 1) {
+                    const m = new THREE.Mesh(geom, mat);
+                    m.position.set(x, y, z);
+                    m.rotation.set(rx, ry, rz);
+                    m.scale.set(sx, sy, sz);
+                    m.castShadow = true;
+                    m.receiveShadow = true;
+                    currentGroup.add(m);
+                    return m;
+                }
+
+                // ۱. پاها، زانوبند و پوتین تاکتیکی
+                for (const side of [-1, 1]) {
+                    part(new THREE.CylinderGeometry(0.155, 0.125, 0.94, 20), camoMat, side * 0.24, 0.47, 0);
+                    part(new THREE.CylinderGeometry(0.165, 0.165, 0.15, 18), gearDark, side * 0.24, 0.50, 0.025);
+                    part(new THREE.CylinderGeometry(0.13, 0.145, 0.22, 18), gearDark, side * 0.24, 0.11, 0.05);
+                }
+
+                // ۲. بالاتنه، جلیقه Plate Carrier و خشاب‌ها
+                part(new THREE.CylinderGeometry(0.43, 0.34, 1.06, 24), camoMat, 0, 1.47, 0);
+                part(new THREE.BoxGeometry(0.96, 0.76, 0.58), vestMat, 0, 1.54, 0.02);
+                part(new THREE.BoxGeometry(0.13, 0.24, 0.09), gearDark, -0.24, 1.38, 0.34);
+                part(new THREE.BoxGeometry(0.13, 0.24, 0.09), gearDark, 0.24, 1.38, 0.34);
+                part(new THREE.BoxGeometry(0.18, 0.14, 0.10), camoMat, -0.28, 1.78, 0.32); // پچ/کیسه سینه
+
+                // ۳. گردن، سر، چشم‌های جدی و کلاهخود تاکتیکی + هدست
+                part(new THREE.CylinderGeometry(0.13, 0.15, 0.20, 18), skinMat, 0, 2.08, 0.01);
+                part(new THREE.SphereGeometry(0.36, 26, 22), skinMat, 0, 2.42, 0.02);
+                part(new THREE.SphereGeometry(0.052, 14, 12), eyeMat, -0.12, 2.45, 0.33, 0, -Math.PI / 2, 0);
+                part(new THREE.SphereGeometry(0.052, 14, 12), eyeMat, 0.12, 2.45, 0.33, 0, -Math.PI / 2, 0);
+
+                // کلاهخود High-Cut + ماونت جلو + هدست Peltor
+                part(new THREE.SphereGeometry(0.395, 26, 22, 0, Math.PI * 2, 0, Math.PI * 0.56), helmetMat, 0, 2.48, 0.01, -0.08, 0, 0);
+                part(new THREE.BoxGeometry(0.14, 0.12, 0.10), gearDark, 0, 2.61, 0.40, -0.2, 0, 0);
+                part(new THREE.BoxGeometry(0.09, 0.20, 0.16), gearDark, -0.39, 2.42, 0);
+                part(new THREE.BoxGeometry(0.09, 0.20, 0.16), gearDark, 0.39, 2.42, 0);
+                part(new THREE.CylinderGeometry(0.012, 0.012, 0.26, 8), gearDark, -0.25, 2.32, 0.24, Math.PI / 2, 0, -0.55);
+
+                // ۴. دست‌ها و سلاح شوتری مدرن
+                part(new THREE.CylinderGeometry(0.11, 0.09, 0.68, 18), camoMat, -0.54, 1.56, 0.16, 0.75, 0, -0.25);
+                part(new THREE.CylinderGeometry(0.11, 0.09, 0.68, 18), camoMat, 0.54, 1.56, 0.16, 0.75, 0, 0.25);
+                part(new THREE.SphereGeometry(0.10, 14, 12), gearDark, -0.18, 1.32, 0.55);
+                part(new THREE.SphereGeometry(0.10, 14, 12), gearDark, 0.18, 1.32, 0.45);
+
+                // بدنه تفنگ، دوربین و لوله
+                part(new THREE.BoxGeometry(0.10, 0.16, 1.12), gunMetal, 0.04, 1.34, 0.58, 0.06, -0.12, 0);
+                part(new THREE.BoxGeometry(0.07, 0.08, 0.22), gearDark, 0.04, 1.45, 0.52, 0.06, -0.12, 0);
+                part(new THREE.CylinderGeometry(0.025, 0.025, 0.52, 12), gearDark, 0.04, 1.38, 1.16, Math.PI / 2 + 0.06, 0, -0.12);
+
+                currentModelName = 'bf_style_operator';
+                const statusEl = document.getElementById('modelStatus');
+                if (statusEl) statusEl.textContent = 'Built: ORIGINAL_BF_STYLE_OPERATOR';
+            }
+
+            const origBuild = buildProcedural3D;
+            buildProcedural3D = function (mutate = false) {
+                origBuild(mutate);
+                const inputEl = document.getElementById('modelPrompt');
+                const val = (inputEl ? inputEl.value : '').toLowerCase();
+                if (['bf', 'battlefield', 'tactical', 'soldier', 'operator', 'shooter', 'military', 'night', 'desert'].some(k => val.includes(k))) {
+                    buildOriginalBFStyleOperator(val);
+                }
+            };
+
+            // باز کردن خودکار استودیو برای اینکه سریع ببینی چه شکلی شده
+            const inputEl = document.getElementById('modelPrompt');
+            if (inputEl && !inputEl.value.trim()) {
+                inputEl.value = 'bf style tactical operator';
+            }
+            openStudioPage();
+            buildOriginalBFStyleOperator(inputEl ? inputEl.value : 'bf style tactical operator');
+        }
+    }, 150);
+})();
+</script>
