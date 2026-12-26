@@ -2258,3 +2258,229 @@
     }, 150);
 })();
 </script>
+/* کارت جدید ای آی */
+.ai-card {
+  background: linear-gradient(145deg, #161b22, #0d1117);
+  border: 1px solid #30363d;
+  border-radius: 14px;
+  padding: 20px;
+  margin: 24px 0;
+  color: #e6edf3;
+  font-family: Tahoma, Arial, sans-serif;
+  direction: rtl;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
+}
+
+.ai-card-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 14px;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.ai-card-title {
+  font-size: 18px;
+  font-weight: bold;
+  color: #58a6ff;
+  margin: 0;
+}
+
+.ai-engines {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-bottom: 12px;
+}
+
+.engine-btn {
+  background: #21262d;
+  color: #c9d1d9;
+  border: 1px solid #30363d;
+  padding: 6px 12px;
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 13px;
+  transition: 0.2s;
+}
+
+.engine-btn:hover {
+  border-color: #58a6ff;
+}
+
+.engine-btn.active {
+  background: #238636;
+  border-color: #2ea043;
+  color: #ffffff;
+  font-weight: bold;
+}
+
+.ai-chat-box {
+  background: #010409;
+  border: 1px solid #30363d;
+  border-radius: 10px;
+  height: 220px;
+  overflow-y: auto;
+  padding: 12px;
+  margin-bottom: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.ai-msg {
+  padding: 8px 12px;
+  border-radius: 8px;
+  max-width: 85%;
+  font-size: 13px;
+  line-height: 1.6;
+  white-space: pre-wrap;
+}
+
+.ai-msg.user {
+  background: #1f6feb;
+  color: #fff;
+  align-self: flex-start;
+}
+
+.ai-msg.bot {
+  background: #21262d;
+  color: #e6edf3;
+  align-self: flex-end;
+  border: 1px solid #30363d;
+}
+
+.ai-input-row {
+  display: flex;
+  gap: 8px;
+}
+
+.ai-input-row input {
+  flex: 1;
+  background: #0d1117;
+  border: 1px solid #30363d;
+  border-radius: 8px;
+  padding: 10px;
+  color: #e6edf3;
+  font-size: 13px;
+}
+
+.ai-input-row button {
+  background: #1f6feb;
+  color: #fff;
+  border: none;
+  border-radius: 8px;
+  padding: 0 18px;
+  cursor: pointer;
+  font-weight: bold;
+}
+
+.ai-input-row button:hover {
+  background: #388bfd;
+}
+<section class="ai-card" id="ai-section">
+  <div class="ai-card-header">
+    <h2 class="ai-card-title">🤖 کارت ای آی (مربی ۴ موتور بازی‌سازی)</h2>
+    <span style="font-size:12px; color:#8b949e;">آماده تست</span>
+  </div>
+
+  <div class="ai-engines" id="engineButtons">
+    <button class="engine-btn active" data-engine="godot">Godot</button>
+    <button class="engine-btn" data-engine="unreal">Unreal Engine</button>
+    <button class="engine-btn" data-engine="unity">Unity</button>
+    <button class="engine-btn" data-engine="cryengine">CryEngine</button>
+    <button class="engine-btn" data-engine="compare">مقایسه</button>
+  </div>
+
+  <div class="ai-chat-box" id="aiChatBox">
+    <div class="ai-msg bot">سلام! یکی از ۴ موتور بازی‌سازی بالا را انتخاب کن و سوالت را بپرس (مثلاً: حرکت، متریال، نورپردازی یا کد).</div>
+  </div>
+
+  <div class="ai-input-row">
+    <input type="text" id="aiInput" placeholder="سوالت درباره موتور انتخاب‌شده را بنویس...">
+    <button id="aiSendBtn">ارسال</button>
+  </div>
+</section>
+<script>
+  let selectedEngine = "godot";
+
+  const engineButtons = document.querySelectorAll(".engine-btn");
+  const aiChatBox = document.getElementById("aiChatBox");
+  const aiInput = document.getElementById("aiInput");
+  const aiSendBtn = document.getElementById("aiSendBtn");
+
+  // انتخاب موتور
+  engineButtons.forEach(btn => {
+    btn.addEventListener("click", () => {
+      engineButtons.forEach(b => b.classList.remove("active"));
+      btn.classList.add("active");
+      selectedEngine = btn.dataset.engine;
+      addMessage(`حالت روی «${btn.textContent}» تنظیم شد. سوالت را بپرس!`, "bot");
+    });
+  });
+
+  function addMessage(text, sender) {
+    const msg = document.createElement("div");
+    msg.className = `ai-msg ${sender}`;
+    msg.textContent = text;
+    aiChatBox.appendChild(msg);
+    aiChatBox.scrollTop = aiChatBox.scrollHeight;
+  }
+
+  // پایگاه دانش تست (برای دیدن رفتار AI در ادامه به API وصل می‌کنیم)
+  function getTestAIResponse(engine, question) {
+    const q = question.toLowerCase();
+
+    if (engine === "godot") {
+      if (q.includes("متریال") || q.includes("تکسچر")) {
+        return "در Godot 4:\nروی مش کلیک کن -> Surface Material Override -> New StandardMaterial3D -> در بخش Albedo فایل تکسچر را بینداز و Roughness را برای حالت مات روی 0.8 بگذار.";
+      }
+      if (q.includes("حرکت") || q.includes("کد")) {
+        return "در Godot 4 برای حرکت کاراکتر از نود CharacterBody3D و تابع move_and_slide() در GDScript استفاده می‌کنیم.";
+      }
+      return "Godot 4 آماده است! درباره نودها، GDScript یا متریال بپرس.";
+    }
+
+    if (engine === "unreal") {
+      if (q.includes("نور") || q.includes("متریال")) {
+        return "در Unreal Engine:\nبرای نورپردازی داینامیک از Lumen و برای جزئیات بالا از Nanite استفاده می‌شود. برای متریال هم Base Color و Roughness را در Material Editor وصل کن.";
+      }
+      return "Unreal Engine آماده است! درباره Blueprint، C++ یا Material Editor بپرس.";
+    }
+
+    if (engine === "unity") {
+      if (q.includes("حرکت") || q.includes("کد")) {
+        return "در Unity با زبان C# داخل متد Update() یا FixedUpdate() می‌توانی با CharacterController یا Rigidbody کاراکتر را حرکت بدهی.";
+      }
+      return "Unity آماده است! درباره C#، Prefab یا Shader Graph بپرس.";
+    }
+
+    if (engine === "cryengine") {
+      if (q.includes("ارور") || q.includes("flow")) {
+        return "در CryEngine:\nبرای منطق بصری از Flow Graph استفاده می‌شود و برای ساخت محیط از SandBox Editor و CryDesigner.";
+      }
+      return "CryEngine آماده است! درباره SandBox، Flow Graph یا نسخه‌های قدیمی/جدید بپرس.";
+    }
+
+    // حالت مقایسه
+    return "مقایسه سریع:\n• Godot: سبک و سریع (GDScript)\n• Unreal: گرافیک فوق‌العاده (Blueprint/C++)\n• Unity: تعادل عالی و محبوب (C#)\n• CryEngine: نور و محیط قوی (C++/Flow Graph)\nبگو دقیقاً کدام ویژگی را مقایسه کنم؟";
+  }
+
+  function handleSend() {
+    const text = aiInput.value.trim();
+    if (!text) return;
+    addMessage(text, "user");
+    aiInput.value = "";
+
+    setTimeout(() => {
+      const reply = getTestAIResponse(selectedEngine, text);
+      addMessage(reply, "bot");
+    }, 300);
+  }
+
+  aiSendBtn.addEventListener("click", handleSend);
+  aiInput.addEventListener("keydown", (e) => {
+    if (e.key === "Enter") handleSend();
+  });
+</script>
